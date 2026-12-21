@@ -454,14 +454,14 @@ export default {
   --border-color: #e2e8f0;
   --text-secondary: #64748b;
   --hover-bg: #f8fafc;
-  --primary-color: #7e5bef;
+  --primary-color: #0e8c82;
   --danger-color: #ef4444;
 }
 
 .dark-mode {
-  --border-color: #334155;
+  --border-color: #262a31;
   --text-secondary: #94a3b8;
-  --hover-bg: #1e293b;
+  --hover-bg: #16181c;
 }
 
 .image-preview-list {
@@ -504,7 +504,7 @@ export default {
 }
 
 .pagination-button {
-  background: var(--primary-color, #7e5bef);
+  background: var(--primary-color, #0e8c82);
   color: #fff;
   border: none;
   border-radius: 6px;

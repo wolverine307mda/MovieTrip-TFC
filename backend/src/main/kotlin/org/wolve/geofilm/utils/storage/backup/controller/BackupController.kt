@@ -7,7 +7,7 @@ import org.springframework.http.ResponseEntity
 import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.web.bind.annotation.*
 import org.wolve.geofilm.utils.storage.backup.service.BackupService
-import javax.annotation.security.PermitAll
+import jakarta.annotation.security.PermitAll
 
 @RestController
 @PermitAll

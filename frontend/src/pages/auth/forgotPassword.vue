@@ -287,7 +287,7 @@ export default {
 }
 
 .password-reset-card.dark-mode {
-  background-color: #1e293b;
+  background-color: #16181c;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
@@ -311,7 +311,7 @@ export default {
 }
 
 .dark-mode .theme-toggle {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .dark-mode .theme-toggle:hover {
@@ -332,17 +332,17 @@ export default {
 }
 
 .logo svg {
-  color: #7e5bef;
+  color: #0e8c82;
 }
 
 .dark-mode .logo svg {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .logo h1 {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #1e293b;
+  color: #16181c;
   margin: 0;
 }
 
@@ -351,18 +351,18 @@ export default {
 }
 
 .logo span {
-  color: #7e5bef;
+  color: #0e8c82;
 }
 
 .dark-mode .logo span {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .header h2 {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .header h2 {
@@ -408,21 +408,21 @@ export default {
 }
 
 .dark-mode .step-number {
-  background-color: #334155;
+  background-color: #262a31;
   color: #94a3b8;
 }
 
 .step.active .step-number {
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
 }
 
 .dark-mode .step.active .step-number {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .step.completed .step-number {
-  background-color: #10b981;
+  background-color: #0e8c82;
   color: white;
 }
 
@@ -437,16 +437,16 @@ export default {
 }
 
 .step.active .step-label {
-  color: #7e5bef;
+  color: #0e8c82;
   font-weight: 500;
 }
 
 .dark-mode .step.active .step-label {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .step.completed .step-label {
-  color: #10b981;
+  color: #0e8c82;
 }
 
 .step-line {
@@ -460,15 +460,15 @@ export default {
 }
 
 .dark-mode .step-line {
-  background-color: #334155;
+  background-color: #262a31;
 }
 
 .step-line.active {
-  background-color: #7e5bef;
+  background-color: #0e8c82;
 }
 
 .dark-mode .step-line.active {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .form {
@@ -486,7 +486,7 @@ export default {
 .form-group label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .form-group label {
@@ -505,24 +505,24 @@ export default {
   font-size: 0.9375rem;
   transition: all 0.2s ease;
   background-color: white;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .input-group input {
-  background-color: #1e293b;
-  border-color: #334155;
+  background-color: #16181c;
+  border-color: #262a31;
   color: #f8fafc;
 }
 
 .input-group input:focus {
   outline: none;
-  border-color: #7e5bef;
-  box-shadow: 0 0 0 3px rgba(126, 91, 239, 0.2);
+  border-color: #0e8c82;
+  box-shadow: 0 0 0 3px rgba(14, 140, 130, 0.2);
 }
 
 .dark-mode .input-group input:focus {
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.3);
 }
 
 .input-icon {
@@ -564,7 +564,7 @@ export default {
   width: 100%;
   padding: 0.875rem;
   border-radius: 0.5rem;
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
   font-weight: 600;
   border: none;
@@ -574,16 +574,16 @@ export default {
 }
 
 .dark-mode .submit-button {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .submit-button:hover {
-  background-color: #6d46e8;
+  background-color: #0b7068;
   transform: translateY(-1px);
 }
 
 .dark-mode .submit-button:hover {
-  background-color: #8b5cf6;
+  background-color: #0e8c82;
 }
 
 .submit-button:disabled {
@@ -593,7 +593,7 @@ export default {
 }
 
 .dark-mode .submit-button:disabled {
-  background-color: #475569;
+  background-color: #3a3e46;
 }
 
 .back-to-login {
@@ -605,7 +605,7 @@ export default {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #7e5bef;
+  color: #0e8c82;
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 500;
@@ -613,7 +613,7 @@ export default {
 }
 
 .dark-mode .back-link {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .back-link:hover {
@@ -636,12 +636,12 @@ export default {
 }
 
 .resend-pin a {
-  color: #7e5bef;
+  color: #0e8c82;
   text-decoration: none;
 }
 
 .dark-mode .resend-pin a {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .resend-pin a:hover {
@@ -657,7 +657,7 @@ export default {
 }
 
 .dark-mode .password-requirements {
-  background-color: #1e293b;
+  background-color: #16181c;
 }
 
 .password-requirements p {
@@ -695,7 +695,7 @@ export default {
 
 .password-requirements li.valid:before {
   content: "✓";
-  color: #10b981;
+  color: #0e8c82;
 }
 
 @media (max-width: 640px) {

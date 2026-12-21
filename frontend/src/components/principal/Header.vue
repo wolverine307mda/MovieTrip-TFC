@@ -1,101 +1,39 @@
-﻿<template>
-  <header class="sticky-top">
-    <nav class="navbar navbar-expand-lg navbar-dark main-nav">
-      <div class="container">
-        <!-- Logo y marca con animación -->
-        <router-link class="navbar-brand d-flex align-items-center" to="/" @mouseenter="animateLogo">
-          <svg ref="logoIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" class="logo-icon">
-            <path
-                fill="#a78bfa"
-                d="M18,9H16V7H18M18,13H16V11H18M18,17H16V15H18M8,9H6V7H8M8,13H6V11H8M8,17H6V15H8M18,3V5H16V3H8V5H6V3H4V21H6V19H8V21H16V19H18V21H20V3H18Z"
-            />
+<template>
+  <header class="mt-header">
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Principal">
+      <div class="mt-bar">
+        <router-link class="mt-brand" to="/" aria-label="MovieTrip, inicio">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path fill="currentColor" d="M18,9H16V7H18M18,13H16V11H18M18,17H16V15H18M8,9H6V7H8M8,13H6V11H8M8,17H6V15H8M18,3V5H16V3H8V5H6V3H4V21H6V19H8V21H16V19H18V21H20V3H18Z" />
           </svg>
-          <span class="brand-text ms-2">Movie<span class="text-purple">Trip</span></span>
+          <span>MovieTrip</span>
         </router-link>
 
-        <!-- Botón móvil -->
-        <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarContent"
-        >
-          <span class="navbar-toggler-icon" />
+        <button class="navbar-toggler mt-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir menú">
+          <span class="mt-burger" aria-hidden="true"></span>
         </button>
 
-        <!-- Contenido del navbar -->
-        <div
-            id="navbarContent"
-            class="collapse navbar-collapse"
-        >
-          <!-- Menú principal -->
-          <ul class="navbar-nav mx-auto">
-            <li
-                v-for="(item, index) in menuItems"
-                :key="index"
-                class="nav-item"
-            >
-              <router-link
-                  class="nav-link"
-                  :to="item.link"
-                  @mouseenter="animateNavItem($event)"
-              >
-                <i :class="`${item.icon} me-1`" /> {{ item.text }}
-              </router-link>
+        <div id="navbarContent" class="collapse navbar-collapse mt-collapse">
+          <ul class="mt-links">
+            <li v-for="item in menuItems" :key="item.link">
+              <router-link class="mt-link" :to="item.link">{{ item.text }}</router-link>
             </li>
           </ul>
 
-          <!-- Botón de modo oscuro -->
-          <button
-              class="dark-mode-toggle me-3"
-              @click="toggleDarkMode"
-              @mouseenter="animateDarkModeButton"
-          >
-            <i :class="darkMode ? 'fas fa-sun' : 'fas fa-moon'" />
-          </button>
-
-          <!-- Acciones de usuario -->
-          <div class="user-actions">
-            <template v-if="!authStore.isAuthenticated">
-              <router-link
-                  ref="loginBtn"
-                  to="/auth/login"
-                  class="login-btn"
-                  @mouseenter="animateLogin"
-              >
-                <i class="fas fa-user me-2" /> Iniciar sesión
-              </router-link>
-            </template>
-            <template v-else>
-              <div class="dropdown">
-                <button
-                    class="user-dropdown-btn"
-                    type="button"
-                    id="userDropdown"
-                    data-bs-toggle="dropdown"
-                    aria-expanded="false"
-                >
-                  <i class="fas fa-user-circle me-2" /> {{ authStore.user?.nombre || 'Mi perfil' }}
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                  <li>
-                    <router-link class="dropdown-item" to="/myprofile">
-                      <i class="fas fa-user me-2" /> Mi perfil
-                    </router-link>
-                  </li>
-                  <li v-if="authStore.isAdmin">
-                    <router-link class="dropdown-item" to="/admin">
-                      <i class="fas fa-shield-alt me-2" /> Panel de Administración
-                    </router-link>
-                  </li>
-                  <li>
-                    <button class="dropdown-item" @click="handleLogout">
-                      <i class="fas fa-sign-out-alt me-2" /> Cerrar sesión
-                    </button>
-                  </li>
-                </ul>
-              </div>
-            </template>
+          <div class="mt-user">
+            <router-link v-if="!authStore.isAuthenticated" to="/auth/login" class="mt-cta">Iniciar sesión</router-link>
+            <div v-else class="dropdown">
+              <button class="mt-cta mt-cta-user" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="mt-avatar" aria-hidden="true">{{ inicial }}</span>
+                {{ authStore.user?.nombre || 'Mi perfil' }}
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end mt-menu" aria-labelledby="userDropdown">
+                <li><router-link class="dropdown-item" to="/myprofile">Mi perfil</router-link></li>
+                <li v-if="authStore.isAdmin"><router-link class="dropdown-item" to="/admin">Panel de administración</router-link></li>
+                <li><button class="dropdown-item" @click="handleLogout">Cerrar sesión</button></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -104,35 +42,24 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
 
 const authStore = useAuthStore()
 const router = useRouter()
-const logoIcon = ref(null)
-const loginBtn = ref(null)
 
-const props = defineProps({
-  darkMode: {
-    type: Boolean,
-    default: false
-  }
-})
-
-const emit = defineEmits(['toggle-dark-mode'])
+defineProps({ darkMode: { type: Boolean, default: true } })
+defineEmits(['toggle-dark-mode'])
 
 const menuItems = [
-  { text: 'General', icon: 'fas fa-th-large', link: '/general' },
-  { text: 'Producciones', icon: 'fas fa-film', link: '/producciones' },
-  { text: 'Profesionales', icon: 'fas fa-user-tie', link: '/profesionales' },
-  { text: 'Sagas', icon: 'fas fa-stream', link: '/sagas' }
+  { text: 'General', link: '/general' },
+  { text: 'Producciones', link: '/producciones' },
+  { text: 'Profesionales', link: '/profesionales' },
+  { text: 'Sagas', link: '/sagas' }
 ]
 
-const toggleDarkMode = () => {
-  emit('toggle-dark-mode')
-  animateDarkModeButton()
-}
+const inicial = computed(() => (authStore.user?.nombre || 'M').trim().charAt(0).toUpperCase())
 
 const handleLogout = async () => {
   try {
@@ -142,237 +69,39 @@ const handleLogout = async () => {
     console.error('Error al cerrar sesión:', error)
   }
 }
-
-const animateLogo = () => {
-  if (logoIcon.value) {
-    const logo = logoIcon.value
-    logo.style.transform = 'rotate(15deg)'
-    setTimeout(() => {
-      logo.style.transform = 'rotate(0)'
-    }, 300)
-  }
-}
-
-const animateNavItem = (event) => {
-  if (event?.currentTarget) {
-    event.currentTarget.style.transform = 'translateY(-3px)'
-    setTimeout(() => {
-      if (event?.currentTarget) {
-        event.currentTarget.style.transform = 'translateY(0)'
-      }
-    }, 200)
-  }
-}
-
-const animateLogin = () => {
-  if (loginBtn.value) {
-    const btn = loginBtn.value
-    btn.style.boxShadow = '0 0 15px rgba(167, 139, 250, 0.6)'
-    setTimeout(() => {
-      if (loginBtn.value) {
-        btn.style.boxShadow = 'none'
-      }
-    }, 500)
-  }
-}
-
-const animateDarkModeButton = () => {
-  const button = document.querySelector('.dark-mode-toggle')
-  if (button) {
-    button.style.transform = 'scale(1.1)'
-    setTimeout(() => {
-      button.style.transform = 'scale(1)'
-    }, 300)
-  }
-}
 </script>
 
 <style scoped>
-header {
-  background: #07051a;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
+.mt-header { position: sticky; top: 0; z-index: 1030; background: rgba(12, 13, 16, .92); backdrop-filter: saturate(1.4) blur(10px); }
+.mt-header .navbar { padding: 0; }
+.mt-bar { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 0 clamp(20px, 4vw, 56px); min-height: 66px; }
+.mt-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--mt-ink); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; text-decoration: none; }
+.mt-brand svg { color: var(--mt-accent); }
+.mt-collapse { flex: 1; align-items: center; }
+.mt-links { display: flex; gap: clamp(4px, 1.4vw, 20px); list-style: none; margin: 0 auto; padding: 0; }
+.mt-link { display: block; padding: 10px 14px; border-radius: 999px; color: var(--mt-ink-2); font-weight: 560; text-decoration: none; transition: color .15s ease, background-color .15s ease; }
+.mt-link:hover { color: var(--mt-ink); background: var(--mt-raised); }
+.mt-link.router-link-active { color: var(--mt-ink); background: var(--mt-raised); }
+.mt-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--mt-accent-fill); color: #fff; font: 600 .95rem var(--mt-font); text-decoration: none; cursor: pointer; transition: background-color .15s ease, transform .15s ease; }
+.mt-cta:hover { background: var(--mt-accent-deep); color: #fff; }
+.mt-cta:active { transform: scale(.97); }
+.mt-cta-user { background: var(--mt-raised); color: var(--mt-ink); padding-left: 6px; }
+.mt-cta-user:hover { background: #262a31; color: var(--mt-ink); }
+.mt-avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--mt-accent-fill); color: #fff; font-weight: 700; }
+.mt-menu { background: var(--mt-raised); border: 0; border-radius: 14px; padding: 8px; margin-top: 10px !important; box-shadow: 0 18px 40px rgba(0, 0, 0, .5); }
+.mt-menu .dropdown-item { color: var(--mt-ink); border-radius: 8px; padding: 10px 14px; }
+.mt-menu .dropdown-item:hover { background: #262a31; color: var(--mt-ink); }
+.mt-toggler { margin-left: auto; border: 0; width: 44px; height: 44px; display: grid; place-items: center; }
+.mt-toggler:focus { box-shadow: none; }
+.mt-burger, .mt-burger::before, .mt-burger::after { display: block; width: 22px; height: 2px; background: var(--mt-ink); border-radius: 2px; content: ''; position: relative; }
+.mt-burger::before { position: absolute; top: -7px; }
+.mt-burger::after { position: absolute; top: 7px; }
 
-.main-nav {
-  background-color: #07051a !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.logo-icon {
-  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-}
-
-.brand-text {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: #f8fafc;
-  letter-spacing: 0.5px;
-  transition: all 0.3s ease;
-}
-
-.text-purple {
-  color: #a78bfa;
-  transition: all 0.3s ease;
-}
-
-.navbar-brand:hover .text-purple {
-  color: #c4b5fd;
-  text-shadow: 0 0 8px rgba(167, 139, 250, 0.4);
-}
-
-.nav-link {
-  color: #f8fafc;
-  font-weight: 500;
-  padding: 0.6rem 1.2rem !important;
-  margin: 0 0.2rem;
-  border-radius: 6px;
-  transition: all 0.3s ease;
-  position: relative;
-  text-decoration: none;
-}
-
-.nav-link:hover {
-  background: rgba(167, 139, 250, 0.1);
-  transform: translateY(-2px);
-}
-
-.nav-link i {
-  color: #a78bfa;
-  transition: all 0.3s ease;
-}
-
-.nav-link:hover i {
-  color: #c4b5fd;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: #a78bfa;
-  transition: all 0.3s ease;
-  transform: translateX(-50%);
-}
-
-.nav-link:hover::after {
-  width: 60%;
-}
-
-.dark-mode-toggle {
-  background: rgba(167, 139, 250, 0.1);
-  border: none;
-  color: #a78bfa;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.dark-mode-toggle:hover {
-  background: rgba(167, 139, 250, 0.2);
-  color: #c4b5fd;
-}
-
-.user-actions {
-  display: flex;
-  align-items: center;
-}
-
-.login-btn {
-  background: #a78bfa;
-  color: #0f0c29;
-  padding: 0.5rem 1.2rem;
-  border-radius: 30px;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  text-decoration: none;
-}
-
-.login-btn:hover {
-  background: #c4b5fd;
-  transform: translateY(-2px);
-}
-
-.user-dropdown-btn {
-  background: #a78bfa;
-  color: #0f0c29;
-  padding: 0.5rem 1.2rem;
-  border-radius: 30px;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  border: none;
-  cursor: pointer;
-}
-
-.user-dropdown-btn:hover {
-  background: #c4b5fd;
-  transform: translateY(-2px);
-}
-
-.dropdown-menu {
-  background-color: #1e1b4b;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.dropdown-item {
-  color: #f8fafc;
-  transition: all 0.2s ease;
-  text-decoration: none;
-  display: block;
-  padding: 0.5rem 1rem;
-}
-
-.dropdown-item:hover {
-  background-color: #a78bfa;
-  color: #0f0c29;
-}
-
-.dropdown-divider {
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-@media (max-width: 992px) {
-  .search-box {
-    width: 100% !important;
-    margin: 1rem 0;
-  }
-
-  .dark-mode-toggle {
-    margin: 1rem auto;
-    display: flex;
-  }
-
-  .user-actions {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    justify-content: center;
-    width: 100%;
-  }
-
-  .login-btn {
-    width: 100%;
-    text-align: center;
-  }
-
-  .user-dropdown-btn {
-    width: 100%;
-    text-align: center;
-    margin-top: 1rem;
-  }
-
-  .dropdown-menu {
-    width: 100%;
-    text-align: center;
-  }
+@media (max-width: 991.98px) {
+  .mt-collapse { flex-basis: 100%; padding: 4px 0 16px; }
+  .mt-links { flex-direction: column; margin: 0 0 12px; gap: 0; }
+  .mt-link { padding: 14px 4px; border-radius: 0; font-size: 1.1rem; }
+  .mt-link.router-link-active { background: none; color: var(--mt-accent); }
+  .mt-user .mt-cta { width: 100%; justify-content: center; }
 }
 </style>

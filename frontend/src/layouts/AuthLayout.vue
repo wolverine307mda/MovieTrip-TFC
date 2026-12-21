@@ -97,8 +97,8 @@ export default {
     },
     getRandomBubbleColor() {
       const colors = [
-        'rgba(126, 91, 239, 0.5)',
-        'rgba(167, 139, 250, 0.4)',
+        'rgba(14, 140, 130, 0.5)',
+        'rgba(45, 212, 191, 0.4)',
         'rgba(200, 181, 246, 0.3)',
         'rgba(232, 223, 253, 0.2)'
       ];
@@ -124,9 +124,7 @@ export default {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image:
-      linear-gradient(rgba(126, 91, 239, 0.1), rgba(126, 91, 239, 0.1)),
-      url("https://images.unsplash.com/photo-1573614999645-e5f0f16ec15d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background: var(--mt-surface);
   background-size: cover;
   background-position: center;
   z-index: 0;
@@ -180,11 +178,11 @@ export default {
 .home-btn {
   top: 30px;
   left: 30px;
-  background-color: #7e5bef;
+  background-color: #0e8c82;
 }
 
 .dark-mode .home-btn {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 /* Animación de burbujas */

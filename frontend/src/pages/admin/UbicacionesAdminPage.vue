@@ -551,7 +551,7 @@ export default {
 }
 
 .dark-mode .map-container {
-  border-color: #334155;
+  border-color: #262a31;
 }
 
 .google-map {
@@ -574,11 +574,11 @@ export default {
 
 .dark-mode .loading-overlay,
 .dark-mode .empty-state {
-  background: #1e293b;
+  background: #16181c;
 }
 
 .loading-overlay {
-  color: #2d3748;
+  color: #1c1f24;
   z-index: 10;
 }
 
@@ -601,7 +601,7 @@ export default {
   height: 40px;
   border: 4px solid rgba(66, 153, 225, 0.2);
   border-radius: 50%;
-  border-top-color: #4299e1;
+  border-top-color: #0e8c82;
   animation: spin 1s linear infinite;
   margin-bottom: 1rem;
 }
@@ -641,12 +641,12 @@ export default {
 }
 
 .dark-mode .search-input-container {
-  background: #2d3748;
-  border-color: #4a5568;
+  background: #1c1f24;
+  border-color: #2e3239;
 }
 
 .search-input-container:focus-within {
-  border-color: #4299e1;
+  border-color: #0e8c82;
   box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
 }
 
@@ -662,7 +662,7 @@ export default {
   padding: 0 14px 0 42px;
   border: none;
   background: transparent;
-  color: #2d3748;
+  color: #1c1f24;
   font-size: 14px;
   outline: none;
   height: 100%;
@@ -675,7 +675,7 @@ export default {
 .search-button {
   padding: 0 20px;
   height: 44px;
-  background: #4299e1;
+  background: #0e8c82;
   color: white;
   border: none;
   cursor: pointer;
@@ -689,13 +689,13 @@ export default {
 }
 
 .search-button:hover {
-  background: #3182ce;
+  background: #0b7068;
 }
 
 .new-button {
   padding: 0 20px;
   height: 44px;
-  background: #10b981;
+  background: #0e8c82;
   color: white;
   border: none;
   border-radius: 8px;
@@ -711,7 +711,7 @@ export default {
 }
 
 .new-button:hover {
-  background: #0d9f6e;
+  background: #0b7068;
   transform: translateY(-1px);
 }
 
@@ -732,8 +732,8 @@ export default {
 }
 
 .dark-mode .table-container {
-  background: #1e293b;
-  border-color: #334155;
+  background: #16181c;
+  border-color: #262a31;
 }
 
 .ubicaciones-table {
@@ -750,13 +750,13 @@ export default {
 
 .dark-mode .ubicaciones-table th,
 .dark-mode .ubicaciones-table td {
-  border-bottom-color: #334155;
+  border-bottom-color: #262a31;
 }
 
 .ubicaciones-table th {
   background: #f7fafc;
   font-weight: 600;
-  color: #2d3748;
+  color: #1c1f24;
   padding: 14px 16px;
   position: sticky;
   top: 0;
@@ -765,9 +765,9 @@ export default {
 }
 
 .dark-mode .ubicaciones-table th {
-  background: #1e293b;
+  background: #16181c;
   color: #e2e8f0;
-  border-bottom-color: #334155;
+  border-bottom-color: #262a31;
 }
 
 .ubicaciones-table th:hover {
@@ -796,7 +796,7 @@ export default {
 }
 
 .dark-mode .ubicaciones-table .even-row td {
-  background: #1e293b;
+  background: #16181c;
 }
 
 .ubicaciones-table .even-row:hover td {
@@ -812,7 +812,7 @@ export default {
 }
 
 .dark-mode .ubicaciones-table .odd-row td {
-  background: #1e293b;
+  background: #16181c;
 }
 
 .ubicaciones-table .odd-row:hover td {
@@ -864,7 +864,7 @@ export default {
 
 .btn-view {
   background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
+  color: #0e8c82;
 }
 
 .btn-view:hover {
@@ -884,7 +884,7 @@ export default {
 
 .loading-row i {
   margin-right: 8px;
-  color: #4299e1;
+  color: #0e8c82;
 }
 
 /* Paginación */
@@ -902,7 +902,7 @@ export default {
   height: 36px;
   border: 1px solid #e2e8f0;
   background: #ffffff;
-  color: #4a5568;
+  color: #2e3239;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -912,8 +912,8 @@ export default {
 }
 
 .dark-mode .pagination-btn {
-  background: #2d3748;
-  border-color: #4a5568;
+  background: #1c1f24;
+  border-color: #2e3239;
   color: #cbd5e0;
 }
 
@@ -923,9 +923,9 @@ export default {
 }
 
 .pagination-btn:hover:not(:disabled) {
-  background: #4299e1;
+  background: #0e8c82;
   color: white;
-  border-color: #4299e1;
+  border-color: #0e8c82;
 }
 
 .page-info {
@@ -965,7 +965,7 @@ export default {
 }
 
 .dark-mode .delete-confirmation-modal {
-  background: #1e293b;
+  background: #16181c;
   border-color: #ef4444;
 }
 
@@ -982,7 +982,7 @@ export default {
 
 .modal-body {
   padding: 20px;
-  color: #2d3748;
+  color: #1c1f24;
 }
 
 .dark-mode .modal-body {
@@ -1004,13 +1004,13 @@ export default {
 }
 
 .dark-mode .modal-footer {
-  background: #1e293b;
+  background: #16181c;
 }
 
 .cancel-btn {
   padding: 8px 16px;
   background: #ffffff;
-  color: #2d3748;
+  color: #1c1f24;
   border: 1px solid #e2e8f0;
   border-radius: 6px;
   cursor: pointer;
@@ -1019,9 +1019,9 @@ export default {
 }
 
 .dark-mode .cancel-btn {
-  background: #334155;
+  background: #262a31;
   color: #e2e8f0;
-  border-color: #475569;
+  border-color: #3a3e46;
 }
 
 .cancel-btn:hover {
@@ -1029,7 +1029,7 @@ export default {
 }
 
 .dark-mode .cancel-btn:hover {
-  background: #475569;
+  background: #3a3e46;
 }
 
 .confirm-delete-btn {
@@ -1068,7 +1068,7 @@ export default {
 /* Estilos para la ventana de información del mapa */
 .map-info-window {
   padding: 12px;
-  color: #2d3748;
+  color: #1c1f24;
   font-family: Arial, sans-serif;
   min-width: 200px;
   background-color: white;
@@ -1076,7 +1076,7 @@ export default {
 }
 
 .dark-mode .map-info-window {
-  background-color: #1e293b;
+  background-color: #16181c;
   color: #e2e8f0;
 }
 

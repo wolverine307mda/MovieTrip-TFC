@@ -514,7 +514,7 @@ export default {
 .management-title {
   font-size: 24px;
   font-weight: 600;
-  color: #2d3748;
+  color: #1c1f24;
 }
 
 /* Filtros */
@@ -539,7 +539,7 @@ export default {
   margin-bottom: 6px;
   font-size: 14px;
   font-weight: 500;
-  color: #4a5568;
+  color: #2e3239;
 }
 
 .search-input-container {
@@ -566,7 +566,7 @@ export default {
 
 .search-input:focus {
   outline: none;
-  border-color: #4299e1;
+  border-color: #0e8c82;
   box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
 }
 
@@ -586,7 +586,7 @@ export default {
 
 .filter-select:focus {
   outline: none;
-  border-color: #4299e1;
+  border-color: #0e8c82;
   box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
 }
 
@@ -605,17 +605,17 @@ export default {
 }
 
 .action-button.primary {
-  background-color: #4299e1;
+  background-color: #0e8c82;
   color: white;
 }
 
 .action-button.primary:hover {
-  background-color: #3182ce;
+  background-color: #0b7068;
 }
 
 .action-button.secondary {
   background-color: #edf2f7;
-  color: #2d3748;
+  color: #1c1f24;
 }
 
 .action-button.secondary:hover {
@@ -650,7 +650,7 @@ export default {
   text-align: left;
   font-size: 14px;
   font-weight: 600;
-  color: #4a5568;
+  color: #2e3239;
   background-color: #f7fafc;
   border-bottom: 1px solid #e2e8f0;
   cursor: pointer;
@@ -705,7 +705,7 @@ export default {
 
 .loading-spinner i {
   font-size: 24px;
-  color: #4299e1;
+  color: #0e8c82;
 }
 
 .empty-content {
@@ -748,7 +748,7 @@ export default {
 
 .user-name {
   font-weight: 500;
-  color: #2d3748;
+  color: #1c1f24;
   margin-bottom: 2px;
 }
 
@@ -772,12 +772,12 @@ export default {
 
 .role-user {
   background-color: #ebf8ff;
-  color: #2b6cb0;
+  color: #0b7068;
 }
 
 .role-admin {
   background-color: #faf5ff;
-  color: #6b46c1;
+  color: #0b7068;
 }
 
 .status-active {
@@ -816,7 +816,7 @@ export default {
 }
 
 .edit-button {
-  color: #4299e1;
+  color: #0e8c82;
 }
 
 .edit-button:hover {
@@ -863,7 +863,7 @@ export default {
   height: 36px;
   border: 1px solid #e2e8f0;
   background: #ffffff;
-  color: #4a5568;
+  color: #2e3239;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -878,9 +878,9 @@ export default {
 }
 
 .pagination-btn:hover:not(:disabled) {
-  background: #4299e1;
+  background: #0e8c82;
   color: white;
-  border-color: #4299e1;
+  border-color: #0e8c82;
 }
 
 .page-info {
@@ -900,7 +900,7 @@ export default {
 
 .dark-mode .filters-panel,
 .dark .filters-panel {
-  background-color: #2d3748;
+  background-color: #1c1f24;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   border: 1px solid #374151;
 }
@@ -915,7 +915,7 @@ export default {
 .dark .search-input,
 .dark .filter-select {
   background-color: #1f2937;
-  border-color: #4a5568;
+  border-color: #2e3239;
   color: #e5e7eb;
 }
 
@@ -939,7 +939,7 @@ export default {
 
 .dark-mode .action-button.secondary,
 .dark .action-button.secondary {
-  background-color: #4a5568;
+  background-color: #2e3239;
   color: #e2e8f0;
 }
 
@@ -969,17 +969,17 @@ export default {
 
 .dark-mode .table-header:hover,
 .dark .table-header:hover {
-  background-color: #4a5568;
+  background-color: #2e3239;
 }
 
 .dark-mode .user-row,
 .dark .user-row {
-  border-bottom-color: #4a5568;
+  border-bottom-color: #2e3239;
 }
 
 .dark-mode .user-row:hover,
 .dark .user-row:hover {
-  background-color: #4a5568;
+  background-color: #2e3239;
 }
 
 .dark-mode .user-name,
@@ -1027,15 +1027,15 @@ export default {
 
 .dark-mode .pagination-btn,
 .dark .pagination-btn {
-  background-color: #2d3748;
-  border-color: #4a5568;
+  background-color: #1c1f24;
+  border-color: #2e3239;
   color: #cbd5e0;
 }
 
 .dark-mode .pagination-btn:hover:not(:disabled),
 .dark .pagination-btn:hover:not(:disabled) {
-  background-color: #4299e1;
-  border-color: #4299e1;
+  background-color: #0e8c82;
+  border-color: #0e8c82;
   color: white;
 }
 

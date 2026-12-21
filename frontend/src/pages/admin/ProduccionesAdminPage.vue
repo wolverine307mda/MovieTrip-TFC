@@ -371,12 +371,12 @@ export default {
 }
 
 .dark-mode .search-input-container {
-  background: #2d3748;
-  border-color: #4a5568;
+  background: #1c1f24;
+  border-color: #2e3239;
 }
 
 .search-input-container:focus-within {
-  border-color: #4299e1;
+  border-color: #0e8c82;
   box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
 }
 
@@ -392,7 +392,7 @@ export default {
   padding: 0 14px 0 42px;
   border: none;
   background: transparent;
-  color: #2d3748;
+  color: #1c1f24;
   font-size: 14px;
   outline: none;
   height: 100%;
@@ -405,7 +405,7 @@ export default {
 .search-button {
   padding: 0 20px;
   height: 44px;
-  background: #4299e1;
+  background: #0e8c82;
   color: white;
   border: none;
   cursor: pointer;
@@ -419,13 +419,13 @@ export default {
 }
 
 .search-button:hover {
-  background: #3182ce;
+  background: #0b7068;
 }
 
 .new-button {
   padding: 0 20px;
   height: 44px;
-  background: #10b981;
+  background: #0e8c82;
   color: white;
   border: none;
   border-radius: 8px;
@@ -441,7 +441,7 @@ export default {
 }
 
 .new-button:hover {
-  background: #0d9f6e;
+  background: #0b7068;
   transform: translateY(-1px);
 }
 
@@ -462,8 +462,8 @@ export default {
 }
 
 .dark-mode .table-container {
-  background: #1e293b;
-  border-color: #334155;
+  background: #16181c;
+  border-color: #262a31;
 }
 
 .producciones-table {
@@ -480,13 +480,13 @@ export default {
 
 .dark-mode .producciones-table th,
 .dark-mode .producciones-table td {
-  border-bottom-color: #334155;
+  border-bottom-color: #262a31;
 }
 
 .producciones-table th {
   background: #f7fafc;
   font-weight: 600;
-  color: #2d3748;
+  color: #1c1f24;
   padding: 14px 16px;
   position: sticky;
   top: 0;
@@ -495,9 +495,9 @@ export default {
 }
 
 .dark-mode .producciones-table th {
-  background: #1e293b;
+  background: #16181c;
   color: #e2e8f0;
-  border-bottom-color: #334155;
+  border-bottom-color: #262a31;
 }
 
 .producciones-table th:hover {
@@ -540,12 +540,12 @@ export default {
 
 .type-pelicula {
   background: #ebf8ff;
-  color: #2b6cb0;
+  color: #0b7068;
 }
 
 .type-serie {
   background: #faf5ff;
-  color: #6b46c1;
+  color: #0b7068;
 }
 
 .type-documental {
@@ -565,12 +565,12 @@ export default {
 
 .rating-16 {
   background: #ebf8ff;
-  color: #2b6cb0;
+  color: #0b7068;
 }
 
 .rating-18 {
   background: #faf5ff;
-  color: #6b46c1;
+  color: #0b7068;
 }
 
 .dark-mode .type-pelicula {
@@ -579,13 +579,13 @@ export default {
 }
 
 .dark-mode .type-serie {
-  background: rgba(139, 92, 246, 0.1);
-  color: #8b5cf6;
+  background: rgba(14, 140, 130, 0.1);
+  color: #0e8c82;
 }
 
 .dark-mode .type-documental {
   background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
+  color: #0e8c82;
 }
 
 /* Botones de acción */
@@ -629,7 +629,7 @@ export default {
 
 .btn-view {
   background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
+  color: #0e8c82;
 }
 
 .btn-view:hover {
@@ -649,7 +649,7 @@ export default {
 
 .loading-row i {
   margin-right: 8px;
-  color: #4299e1;
+  color: #0e8c82;
 }
 
 /* Paginación */
@@ -667,7 +667,7 @@ export default {
   height: 36px;
   border: 1px solid #e2e8f0;
   background: #ffffff;
-  color: #4a5568;
+  color: #2e3239;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -677,8 +677,8 @@ export default {
 }
 
 .dark-mode .pagination-btn {
-  background: #2d3748;
-  border-color: #4a5568;
+  background: #1c1f24;
+  border-color: #2e3239;
   color: #cbd5e0;
 }
 
@@ -688,9 +688,9 @@ export default {
 }
 
 .pagination-btn:hover:not(:disabled) {
-  background: #4299e1;
+  background: #0e8c82;
   color: white;
-  border-color: #4299e1;
+  border-color: #0e8c82;
 }
 
 .page-info {
@@ -730,7 +730,7 @@ export default {
 }
 
 .dark-mode .delete-confirmation-modal {
-  background: #1e293b;
+  background: #16181c;
   border-color: #ef4444;
 }
 
@@ -747,13 +747,13 @@ export default {
 
 .modal-body {
   padding: 20px;
-  color: #2d3748;
+  color: #1c1f24;
   background: white;
 }
 
 .dark-mode .modal-body {
   color: #e2e8f0;
-  background: #1e293b;
+  background: #16181c;
 }
 
 .modal-body p {
@@ -771,13 +771,13 @@ export default {
 }
 
 .dark-mode .modal-footer {
-  background: #1e293b;
+  background: #16181c;
 }
 
 .cancel-btn {
   padding: 8px 16px;
   background: #ffffff;
-  color: #2d3748;
+  color: #1c1f24;
   border: 1px solid #e2e8f0;
   border-radius: 6px;
   cursor: pointer;
@@ -786,9 +786,9 @@ export default {
 }
 
 .dark-mode .cancel-btn {
-  background: #334155;
+  background: #262a31;
   color: #e2e8f0;
-  border-color: #475569;
+  border-color: #3a3e46;
 }
 
 .cancel-btn:hover {
@@ -796,7 +796,7 @@ export default {
 }
 
 .dark-mode .cancel-btn:hover {
-  background: #475569;
+  background: #3a3e46;
 }
 
 .confirm-delete-btn {
@@ -830,7 +830,7 @@ export default {
 .date-cell {
   font-family: 'Roboto Mono', monospace;
   font-size: 13px;
-  color: #4a5568;
+  color: #2e3239;
 }
 
 .dark-mode .date-cell {

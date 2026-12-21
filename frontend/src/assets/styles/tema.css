@@ -1,0 +1,75 @@
+/* MovieTrip · sistema de diseño "cine nocturno"
+   Un solo tema oscuro: fondo casi negro, texto marfil, un acento verde azulado y ámbar para las puntuaciones. */
+:root {
+  --mt-ground: #0c0d10;
+  --mt-surface: #14161a;
+  --mt-raised: #1c1f24;
+  --mt-line: #262a31;
+  --mt-ink: #f1eee8;
+  --mt-ink-2: #b4b0a8;
+  --mt-ink-3: #7d8088;
+  --mt-accent: #2dd4bf;
+  --mt-accent-fill: #0e8c82;
+  --mt-accent-deep: #0b7068;
+  --mt-amber: #f5b53d;
+  --mt-radius: 14px;
+  --mt-font: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Variables heredadas: todas apuntan al tema nuevo */
+  --color-primary: var(--mt-accent-fill);
+  --color-primary-light: var(--mt-accent);
+  --color-primary-dark: var(--mt-accent-deep);
+  --color-primary-darker: var(--mt-surface);
+  --color-primary-darkest: var(--mt-ground);
+  --color-bg: var(--mt-ground);
+  --color-bg-dark: var(--mt-ground);
+  --color-card: var(--mt-surface);
+  --color-card-dark: var(--mt-surface);
+  --color-secondary: var(--mt-raised);
+  --color-text: var(--mt-ink);
+  --color-text-light: var(--mt-ink);
+  --color-topbar: var(--mt-ground);
+  --color-topbar-dark: var(--mt-ground);
+  --primary-color: var(--mt-accent);
+  --primary-dark: var(--mt-accent-fill);
+  --primary-light: var(--mt-accent);
+  --text-color: var(--mt-ink);
+  --bg-secondary: var(--mt-raised);
+  --bg-card: var(--mt-surface);
+  --border-color: var(--mt-line);
+  --bs-body-bg: var(--mt-ground);
+  --bs-body-color: var(--mt-ink);
+  --bs-body-font-family: var(--mt-font);
+  color-scheme: dark;
+}
+
+html, body { background: var(--mt-ground); color: var(--mt-ink); }
+body {
+  font-family: var(--mt-font);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, h5, h6, .navbar-brand { font-family: var(--mt-font); letter-spacing: -0.02em; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--mt-accent-fill); color: #fff; }
+:focus-visible { outline: 2px solid var(--mt-accent); outline-offset: 2px; border-radius: 4px; }
+a { text-underline-offset: 3px; }
+
+/* Un solo tema: se retiran los interruptores de claro/oscuro */
+.dark-mode-toggle, .theme-toggle { display: none !important; }
+
+/* Barras de desplazamiento discretas */
+* { scrollbar-width: thin; scrollbar-color: #343840 transparent; }
+
+/* Botones: planos, un relleno, esquina decidida */
+.btn-primary, .login-btn { background: var(--mt-accent-fill) !important; border-color: var(--mt-accent-fill) !important; color: #fff !important; }
+.btn-primary:hover, .login-btn:hover { background: var(--mt-accent-deep) !important; border-color: var(--mt-accent-deep) !important; }
+
+/* Fotogramas rotos: nada de iconos de imagen rota */
+img { font-size: 0; }
+img[alt]:not([src]), img.sin-imagen { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

@@ -37,13 +37,13 @@
           <div class="movie-info">
             <div class="categories-container" v-if="movie.categorias && movie.categorias.length > 0">
               <span class="category-badge" v-for="(categoria, index) in movie.categorias" :key="index">
-                {{ categoria }}
+                {{ catTxt(categoria) }}
               </span>
             </div>
             <h1 class="movie-title">{{ movie.titulo }}</h1>
             <div class="movie-meta">
               <span class="release-year">{{ new Date(movie.estreno).getFullYear() }}</span>
-              <span class="genre">{{ movie.tipo }}</span>
+              <span class="genre">{{ tipoTxt(movie.tipo) }}</span>
               <span class="rating" v-if="movie.puntuacion">
                 <i class="fas fa-star"></i> {{ movie.puntuacion.toFixed(1) }}
               </span>
@@ -118,7 +118,7 @@
               </li>
               <li>
                 <span class="fact-label">Tipo</span>
-                <span class="fact-value">{{ movie.tipo }}</span>
+                <span class="fact-value">{{ tipoTxt(movie.tipo) }}</span>
               </li>
               <li>
                 <span class="fact-label">Clasificación</span>
@@ -135,7 +135,7 @@
           <section class="sidebar-section" v-if="movie.sagaCompleta">
             <div class="saga-info">
               <h4>
-                <a :href="`/saga/${movie.sagaCompleta.id}`" style="text-decoration: none; color: #7e5bef">
+                <a :href="`/saga/${movie.sagaCompleta.id}`" style="text-decoration: none; color: #0e8c82">
                   {{ movie.sagaCompleta.nombre }}
                 </a>
               </h4>
@@ -316,6 +316,11 @@ export default {
     }
   },
   methods: {
+    tipoTxt(t) { return ({ PELICULA: 'Película', SERIE: 'Serie', CORTO: 'Corto' })[t] || t; },
+    catTxt(c) {
+      const m = { ACCION: 'Acción', CIENCIA_FICCION: 'Ciencia ficción', ANIMACION: 'Animación', AVENTURA: 'Aventura', FANTASIA: 'Fantasía', DOCUMENTAL: 'Documental', MUSICAL: 'Musical', ROMANCE: 'Romance', DRAMA: 'Drama', COMEDIA: 'Comedia', TERROR: 'Terror', SUSPENSE: 'Suspense', CRIMEN: 'Crimen', BELICA: 'Bélica', HISTORICA: 'Histórica', BIOGRAFIA: 'Biografía', MISTERIO: 'Misterio', FAMILIAR: 'Familiar', WESTERN: 'Western' };
+      return m[c] || String(c).replace(/_/g, ' ').toLowerCase().replace(/^./, x => x.toUpperCase());
+    },
     async loadProductionData() {
       this.loading = true;
       this.error = null;
@@ -527,18 +532,18 @@ export default {
 <style scoped>
 /* Estilos base */
 :root {
-  --color-primary: #7e5bef;
-  --color-primary-light: #a78bfa;
-  --color-primary-dark: #6d46e8;
+  --color-primary: #0e8c82;
+  --color-primary-light: #2dd4bf;
+  --color-primary-dark: #0b7068;
   --color-secondary: #f8f9fa;
   --color-text: #343a40;
   --color-text-light: #f8f9fa;
   --color-bg: #ffffff;
   --color-bg-dark: #121212;
   --color-card: #ffffff;
-  --color-card-dark: #1e1e2e;
+  --color-card-dark: #14161a;
   --color-border: #e1e4e8;
-  --color-border-dark: #2d3748;
+  --color-border-dark: #1c1f24;
   --transition: all 0.3s ease;
   --modal-bg: rgba(0, 0, 0, 0.8);
   --modal-bg-dark: rgba(0, 0, 0, 0.9);
@@ -546,11 +551,11 @@ export default {
 }
 
 .dark-mode {
-  --color-secondary: #2a2a3a;
+  --color-secondary: #1c1f24;
   --color-text: #e9ecef;
   --color-bg: #121212;
-  --color-card: #1e1e2e;
-  --color-border: #2d3748;
+  --color-card: #14161a;
+  --color-border: #1c1f24;
   --modal-bg: rgba(20, 20, 30, 0.95);
 }
 
@@ -714,7 +719,7 @@ export default {
 
 .category-badge:hover {
   transform: translateY(-2px);
-  background-color: rgba(126, 91, 239, 0.7);
+  background-color: rgba(14, 140, 130, 0.7);
 }
 
 .movie-title {
@@ -755,7 +760,7 @@ export default {
 .btn-primary:hover {
   background-color: var(--color-primary-dark);
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(126, 91, 239, 0.4);
+  box-shadow: 0 5px 15px rgba(14, 140, 130, 0.4);
 }
 
 .btn-sm {
@@ -973,14 +978,14 @@ export default {
 }
 
 .saga-movie:hover {
-  background-color: rgba(126, 91, 239, 0.1);
+  background-color: rgba(14, 140, 130, 0.1);
   padding-left: 0.5rem;
 }
 
 .saga-movie.current {
   font-weight: 600;
   color: var(--color-primary);
-  background-color: rgba(126, 91, 239, 0.1);
+  background-color: rgba(14, 140, 130, 0.1);
 }
 
 .saga-number {
@@ -1500,4 +1505,30 @@ export default {
   }
 }
 
+
+/* ── Rediseño: cine nocturno ───────────────── */
+.movie-page { background: var(--mt-ground) !important; color: var(--mt-ink) !important; }
+.movie-hero { min-height: clamp(380px, 52vh, 560px); height: auto !important; align-items: flex-end; padding-top: 90px; }
+.movie-hero:hover .hero-backdrop { filter: blur(2px); transform: none; }
+.hero-overlay { background: linear-gradient(to top, #0c0d10 4%, rgba(12, 13, 16, .72) 55%, rgba(12, 13, 16, .55)) !important; }
+.hero-content { align-items: flex-end; gap: clamp(20px, 3vw, 48px); padding: 0 clamp(20px, 4vw, 56px) 40px; max-width: none; }
+.movie-poster-container { flex: 0 0 clamp(150px, 19vw, 260px); transform: none !important; margin: 0 !important; }
+.movie-poster { height: auto !important; aspect-ratio: 2 / 3; border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .55); transform: none !important; }
+.movie-title { font-size: clamp(2.2rem, 5.4vw, 4.6rem) !important; line-height: 1 !important; letter-spacing: -0.045em !important; font-weight: 800 !important; margin: 10px 0 14px !important; }
+.category-badge { background: rgba(241, 238, 232, .12) !important; color: var(--mt-ink) !important; border: 0 !important; border-radius: 999px; font-weight: 600; }
+.movie-meta { color: var(--mt-ink-2); gap: 18px; }
+.movie-meta .rating i { color: var(--mt-amber); }
+.movie-main { padding: clamp(28px, 4vw, 64px) clamp(20px, 4vw, 56px) !important; gap: clamp(24px, 4vw, 64px) !important; max-width: none !important; }
+.section-title { font-size: clamp(1.6rem, 2.6vw, 2.4rem) !important; letter-spacing: -0.035em !important; font-weight: 750 !important; color: var(--mt-ink) !important; margin-bottom: 18px !important; }
+.section-title::after { display: none !important; }
+.movie-sinopsis, .movie-filming-info { color: var(--mt-ink-2) !important; font-size: 1.12rem !important; line-height: 1.65 !important; max-width: 62ch; }
+.sidebar-section { background: var(--mt-surface) !important; border: 0 !important; border-radius: 16px !important; box-shadow: none !important; transform: none !important; }
+.sidebar-title { color: var(--mt-ink) !important; font-weight: 700; letter-spacing: -0.02em; }
+.movie-facts li { border-color: var(--mt-line) !important; }
+.fact-label { color: var(--mt-ink-3) !important; font-weight: 500 !important; }
+.fact-value { color: var(--mt-ink) !important; }
+.cast-card { background: var(--mt-surface) !important; border-radius: 14px !important; box-shadow: none !important; }
+.location-card { background: var(--mt-surface) !important; border-radius: 18px !important; overflow: hidden; box-shadow: none !important; border: 0 !important; }
+.map-section, .full-width-section { padding-left: clamp(20px, 4vw, 56px); padding-right: clamp(20px, 4vw, 56px); }
+.btn-gallery { border-radius: 999px !important; }
 </style>

@@ -494,9 +494,7 @@ export default {
   align-items: center;
   min-height: 100vh;
   padding: 2rem;
-  background-image:
-      linear-gradient(rgba(126, 91, 239, 0.1), rgba(126, 91, 239, 0.1)),
-      url("https://images.unsplash.com/photo-1573614999645-e5f0f16ec15d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background: var(--mt-surface);
   background-attachment: fixed;
   background-size: cover;
   background-position: center;
@@ -509,10 +507,10 @@ export default {
   max-width: 800px;
   padding: 2.5rem;
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(126, 91, 239, 0.2);
+  box-shadow: 0 10px 30px rgba(14, 140, 130, 0.2);
   background-color: rgba(255, 255, 255, 0.95);
   position: relative;
-  border: 1px solid rgba(126, 91, 239, 0.2);
+  border: 1px solid rgba(14, 140, 130, 0.2);
   backdrop-filter: blur(5px);
   z-index: 2;
 }
@@ -523,7 +521,7 @@ export default {
   right: 1.5rem;
   background: none;
   border: none;
-  color: #7e5bef;
+  color: #0e8c82;
   cursor: pointer;
   font-size: 1.25rem;
   transition: all 0.3s ease;
@@ -532,7 +530,7 @@ export default {
 
 .toggle-dark:hover {
   transform: scale(1.1);
-  color: #6d46e8;
+  color: #0b7068;
 }
 
 .avatar-container {
@@ -547,8 +545,8 @@ export default {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 4px solid #7e5bef;
-  box-shadow: 0 5px 15px rgba(126, 91, 239, 0.4);
+  border: 4px solid #0e8c82;
+  box-shadow: 0 5px 15px rgba(14, 140, 130, 0.4);
 }
 
 .btn-edit-avatar {
@@ -558,7 +556,7 @@ export default {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
   border: none;
   display: flex;
@@ -569,9 +567,9 @@ export default {
 }
 
 .btn-edit-avatar:hover {
-  background-color: #6d46e8;
+  background-color: #0b7068;
   transform: scale(1.1);
-  box-shadow: 0 0 10px rgba(126, 91, 239, 0.5);
+  box-shadow: 0 0 10px rgba(14, 140, 130, 0.5);
 }
 
 .profile-title {
@@ -601,12 +599,12 @@ export default {
 }
 
 .bg-user {
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
 }
 
 .bg-admin {
-  background-color: #ef476f;
+  background-color: #262a31;
   color: white;
 }
 
@@ -614,8 +612,8 @@ export default {
   font-size: 1.25rem;
   margin-bottom: 1.5rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(126, 91, 239, 0.3);
-  color: #7e5bef;
+  border-bottom: 1px solid rgba(14, 140, 130, 0.3);
+  color: #0e8c82;
   display: flex;
   align-items: center;
 }
@@ -645,12 +643,12 @@ export default {
   background-color: rgba(248, 249, 250, 0.8);
   padding: 0.75rem;
   border-radius: 8px;
-  border-left: 3px solid #7e5bef;
-  box-shadow: 0 2px 5px rgba(126, 91, 239, 0.1);
+  border-left: 3px solid #0e8c82;
+  box-shadow: 0 2px 5px rgba(14, 140, 130, 0.1);
 }
 
 .btn-primary {
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   border: none;
   padding: 0.75rem;
   font-weight: 600;
@@ -659,14 +657,14 @@ export default {
 }
 
 .btn-primary:hover {
-  background-color: #6d46e8;
+  background-color: #0b7068;
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(126, 91, 239, 0.4);
+  box-shadow: 0 5px 15px rgba(14, 140, 130, 0.4);
 }
 
 .btn-outline-secondary {
-  border: 2px solid #7e5bef;
-  color: #7e5bef;
+  border: 2px solid #0e8c82;
+  color: #0e8c82;
   background-color: transparent;
   padding: 0.75rem;
   font-weight: 600;
@@ -675,14 +673,14 @@ export default {
 }
 
 .btn-outline-secondary:hover {
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(126, 91, 239, 0.3);
+  box-shadow: 0 5px 15px rgba(14, 140, 130, 0.3);
 }
 
 .btn-admin {
-  background-color: #ef476f;
+  background-color: #262a31;
   border: none;
   color: white;
   padding: 0.75rem;
@@ -723,13 +721,13 @@ export default {
 .home-btn {
   top: 30px;
   left: 30px;
-  background-color: #7e5bef;
+  background-color: #0e8c82;
 }
 
 .logout-btn {
   top: 30px;
   right: 30px;
-  background-color: #c547ef;
+  background-color: #0e8c82;
 }
 
 /* Animación de burbujas */
@@ -746,13 +744,13 @@ export default {
 .bubble {
   position: absolute;
   bottom: -100px;
-  background: rgba(126, 91, 239, 0.2);
+  background: rgba(14, 140, 130, 0.2);
   border-radius: 50%;
   animation: rise 15s infinite ease-in;
 }
 
 .bubble:nth-child(odd) {
-  background: rgba(167, 139, 250, 0.3);
+  background: rgba(45, 212, 191, 0.3);
 }
 
 @keyframes rise {
@@ -775,40 +773,38 @@ export default {
 }
 
 .dark-mode .profile-container {
-  background-image:
-      linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)),
-      url("https://images.unsplash.com/photo-1573614999645-e5f0f16ec15d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background: var(--mt-surface);
 }
 
 .dark-mode .profile-card {
   background-color: rgba(30, 30, 30, 0.95);
-  box-shadow: 0 10px 30px rgba(126, 91, 239, 0.2);
-  border-color: rgba(167, 139, 250, 0.3);
+  box-shadow: 0 10px 30px rgba(14, 140, 130, 0.2);
+  border-color: rgba(45, 212, 191, 0.3);
 }
 
 .dark-mode .toggle-dark {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .dark-mode .toggle-dark:hover {
-  color: #8b5cf6;
+  color: #0e8c82;
 }
 
 .dark-mode .avatar-img {
-  border-color: #a78bfa;
-  box-shadow: 0 5px 15px rgba(167, 139, 250, 0.4);
+  border-color: #2dd4bf;
+  box-shadow: 0 5px 15px rgba(45, 212, 191, 0.4);
 }
 
 .dark-mode .btn-edit-avatar {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .dark-mode .btn-edit-avatar:hover {
-  background-color: #8b5cf6;
+  background-color: #0e8c82;
 }
 
 .dark-mode .profile-title {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .dark-mode .member-since {
@@ -816,8 +812,8 @@ export default {
 }
 
 .dark-mode .section-title {
-  color: #a78bfa;
-  border-bottom-color: rgba(167, 139, 250, 0.4);
+  color: #2dd4bf;
+  border-bottom-color: rgba(45, 212, 191, 0.4);
 }
 
 .dark-mode .info-item label {
@@ -827,30 +823,30 @@ export default {
 .dark-mode .info-item p {
   color: #e9ecef;
   background-color: rgba(33, 37, 41, 0.5);
-  border-left-color: #a78bfa;
+  border-left-color: #2dd4bf;
 }
 
 .dark-mode .btn-primary {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .dark-mode .btn-primary:hover {
-  background-color: #8b5cf6;
-  box-shadow: 0 5px 15px rgba(167, 139, 250, 0.4);
+  background-color: #0e8c82;
+  box-shadow: 0 5px 15px rgba(45, 212, 191, 0.4);
 }
 
 .dark-mode .btn-outline-secondary {
-  border-color: #a78bfa;
-  color: #a78bfa;
+  border-color: #2dd4bf;
+  color: #2dd4bf;
 }
 
 .dark-mode .btn-outline-secondary:hover {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
   color: #212529;
 }
 
 .dark-mode .home-btn {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .dark-mode .logout-btn {
@@ -993,8 +989,8 @@ export default {
 }
 
 .edit-modal input:focus {
-  border-color: #7e5bef;
-  box-shadow: 0 0 0 0.2rem rgba(126, 91, 239, 0.25);
+  border-color: #0e8c82;
+  box-shadow: 0 0 0 0.2rem rgba(14, 140, 130, 0.25);
   outline: none;
 }
 
@@ -1036,13 +1032,13 @@ export default {
 }
 
 .btn-save {
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   border: none;
   color: white;
 }
 
 .btn-save:hover {
-  background-color: #6d46e8;
+  background-color: #0b7068;
 }
 
 .btn-save:disabled {
@@ -1069,8 +1065,8 @@ export default {
 }
 
 .upload-area:hover {
-  border-color: #7e5bef;
-  background-color: rgba(126, 91, 239, 0.05);
+  border-color: #0e8c82;
+  background-color: rgba(14, 140, 130, 0.05);
 }
 
 .file-input {
@@ -1086,7 +1082,7 @@ export default {
 
 .upload-icon {
   font-size: 3rem;
-  color: #7e5bef;
+  color: #0e8c82;
   margin-bottom: 1rem;
 }
 
@@ -1158,7 +1154,7 @@ export default {
   -webkit-appearance: none;
   width: 18px;
   height: 18px;
-  background: #7e5bef;
+  background: #0e8c82;
   border-radius: 50%;
   cursor: pointer;
 }
@@ -1182,7 +1178,7 @@ export default {
 }
 
 .rotation-buttons button:hover {
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
 }
 
@@ -1228,8 +1224,8 @@ export default {
 }
 
 .dark-mode .edit-modal input:focus {
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 0.2rem rgba(167, 139, 250, 0.25);
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 0.2rem rgba(45, 212, 191, 0.25);
 }
 
 .dark-mode .upload-area {
@@ -1237,12 +1233,12 @@ export default {
 }
 
 .dark-mode .upload-area:hover {
-  border-color: #a78bfa;
-  background-color: rgba(167, 139, 250, 0.05);
+  border-color: #2dd4bf;
+  background-color: rgba(45, 212, 191, 0.05);
 }
 
 .dark-mode .upload-icon {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .dark-mode .small-text {
@@ -1268,7 +1264,7 @@ export default {
 }
 
 .dark-mode .zoom-control input[type="range"]::-webkit-slider-thumb {
-  background: #a78bfa;
+  background: #2dd4bf;
 }
 
 .dark-mode .rotation-buttons button {
@@ -1277,7 +1273,7 @@ export default {
 }
 
 .dark-mode .rotation-buttons button:hover {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
   color: #121212;
 }
 
@@ -1296,12 +1292,12 @@ export default {
 }
 
 .dark-mode .btn-save {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
   color: #121212;
 }
 
 .dark-mode .btn-save:hover {
-  background-color: #8b5cf6;
+  background-color: #0e8c82;
 }
 
 .dark-mode .btn-save:disabled {

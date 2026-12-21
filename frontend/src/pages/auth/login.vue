@@ -231,7 +231,7 @@ export default {
 }
 
 .dark-mode .login-card {
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(12, 13, 16, 0.95);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
@@ -255,7 +255,7 @@ export default {
 }
 
 .dark-mode .theme-toggle {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .dark-mode .theme-toggle:hover {
@@ -276,17 +276,17 @@ export default {
 }
 
 .logo svg {
-  color: #7e5bef;
+  color: #0e8c82;
 }
 
 .dark-mode .logo svg {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .logo h1 {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #1e293b;
+  color: #16181c;
   margin: 0;
 }
 
@@ -295,18 +295,18 @@ export default {
 }
 
 .logo span {
-  color: #7e5bef;
+  color: #0e8c82;
 }
 
 .dark-mode .logo span {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .login-header h2 {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .login-header h2 {
@@ -337,7 +337,7 @@ export default {
 .form-group label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .form-group label {
@@ -356,24 +356,24 @@ export default {
   font-size: 0.9375rem;
   transition: all 0.2s ease;
   background-color: white;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .input-group input {
-  background-color: #1e293b;
-  border-color: #334155;
+  background-color: #16181c;
+  border-color: #262a31;
   color: #f8fafc;
 }
 
 .input-group input:focus {
   outline: none;
-  border-color: #7e5bef;
-  box-shadow: 0 0 0 3px rgba(126, 91, 239, 0.2);
+  border-color: #0e8c82;
+  box-shadow: 0 0 0 3px rgba(14, 140, 130, 0.2);
 }
 
 .dark-mode .input-group input:focus {
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.3);
 }
 
 .input-group input.invalid {
@@ -401,13 +401,13 @@ export default {
 
 .forgot-password {
   font-size: 0.8125rem;
-  color: #7e5bef;
+  color: #0e8c82;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .dark-mode .forgot-password {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .forgot-password:hover {
@@ -449,18 +449,18 @@ export default {
 .remember-me input {
   width: 1rem;
   height: 1rem;
-  accent-color: #7e5bef;
+  accent-color: #0e8c82;
 }
 
 .dark-mode .remember-me input {
-  accent-color: #a78bfa;
+  accent-color: #2dd4bf;
 }
 
 .login-button {
   width: 100%;
   padding: 0.875rem;
   border-radius: 8px;
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
   font-weight: 600;
   border: none;
@@ -470,16 +470,16 @@ export default {
 }
 
 .dark-mode .login-button {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .login-button:hover {
-  background-color: #6d46e8;
+  background-color: #0b7068;
   transform: translateY(-1px);
 }
 
 .dark-mode .login-button:hover {
-  background-color: #8b5cf6;
+  background-color: #0e8c82;
 }
 
 .login-button:disabled {
@@ -489,7 +489,7 @@ export default {
 }
 
 .dark-mode .login-button:disabled {
-  background-color: #475569;
+  background-color: #3a3e46;
 }
 
 .error-message {
@@ -525,7 +525,7 @@ export default {
 
 .dark-mode .divider::before,
 .dark-mode .divider::after {
-  border-bottom-color: #334155;
+  border-bottom-color: #262a31;
 }
 
 .divider span {
@@ -555,8 +555,8 @@ export default {
 }
 
 .dark-mode .social-button {
-  background-color: #1e293b;
-  border-color: #334155;
+  background-color: #16181c;
+  border-color: #262a31;
   color: #e2e8f0;
 }
 
@@ -566,7 +566,7 @@ export default {
 }
 
 .dark-mode .social-button.google:hover {
-  background-color: #334155;
+  background-color: #262a31;
 }
 
 .social-button.facebook {
@@ -590,13 +590,13 @@ export default {
 }
 
 .signup-link a {
-  color: #7e5bef;
+  color: #0e8c82;
   text-decoration: none;
   font-weight: 500;
 }
 
 .dark-mode .signup-link a {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .signup-link a:hover {

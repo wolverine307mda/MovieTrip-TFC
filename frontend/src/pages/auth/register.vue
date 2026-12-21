@@ -604,7 +604,7 @@ export default {
 }
 
 .dark-mode .register-card {
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(12, 13, 16, 0.95);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
@@ -628,7 +628,7 @@ export default {
 }
 
 .dark-mode .theme-toggle {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .dark-mode .theme-toggle:hover {
@@ -649,17 +649,17 @@ export default {
 }
 
 .logo svg {
-  color: #7e5bef;
+  color: #0e8c82;
 }
 
 .dark-mode .logo svg {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .logo h1 {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #1e293b;
+  color: #16181c;
   margin: 0;
 }
 
@@ -668,18 +668,18 @@ export default {
 }
 
 .logo span {
-  color: #7e5bef;
+  color: #0e8c82;
 }
 
 .dark-mode .logo span {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .register-header h2 {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .register-header h2 {
@@ -727,21 +727,21 @@ export default {
 }
 
 .dark-mode .step-number {
-  background-color: #334155;
+  background-color: #262a31;
   color: #94a3b8;
 }
 
 .step.active .step-number {
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
 }
 
 .dark-mode .step.active .step-number {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .step.completed .step-number {
-  background-color: #10b981;
+  background-color: #0e8c82;
   color: white;
 }
 
@@ -758,16 +758,16 @@ export default {
 }
 
 .step.active .step-label {
-  color: #7e5bef;
+  color: #0e8c82;
   font-weight: 600;
 }
 
 .dark-mode .step.active .step-label {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .step.completed .step-label {
-  color: #10b981;
+  color: #0e8c82;
 }
 
 .step-connector {
@@ -780,11 +780,11 @@ export default {
 }
 
 .dark-mode .step-connector {
-  background-color: #334155;
+  background-color: #262a31;
 }
 
 .step.completed .step-connector {
-  background-color: #10b981;
+  background-color: #0e8c82;
 }
 
 /* Form styles */
@@ -812,7 +812,7 @@ export default {
 .form-group label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .form-group label {
@@ -831,24 +831,24 @@ export default {
   font-size: 0.9375rem;
   transition: all 0.2s ease;
   background-color: white;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .input-group input {
-  background-color: #1e293b;
-  border-color: #334155;
+  background-color: #16181c;
+  border-color: #262a31;
   color: #f8fafc;
 }
 
 .input-group input:focus {
   outline: none;
-  border-color: #7e5bef;
-  box-shadow: 0 0 0 3px rgba(126, 91, 239, 0.2);
+  border-color: #0e8c82;
+  box-shadow: 0 0 0 3px rgba(14, 140, 130, 0.2);
 }
 
 .dark-mode .input-group input:focus {
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.3);
 }
 
 .input-icon {
@@ -911,7 +911,7 @@ export default {
 }
 
 .password-strength.strong {
-  color: #10b981;
+  color: #0e8c82;
 }
 
 .password-strength.very-strong {
@@ -944,7 +944,7 @@ export default {
 }
 
 .dark-mode .step-button.back {
-  background-color: #334155;
+  background-color: #262a31;
   color: #e2e8f0;
 }
 
@@ -953,33 +953,33 @@ export default {
 }
 
 .dark-mode .step-button.back:hover {
-  background-color: #475569;
+  background-color: #3a3e46;
 }
 
 .step-button.next {
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
   border: none;
 }
 
 .dark-mode .step-button.next {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .step-button.next:hover {
-  background-color: #6d46e8;
+  background-color: #0b7068;
   transform: translateY(-1px);
 }
 
 .dark-mode .step-button.next:hover {
-  background-color: #8b5cf6;
+  background-color: #0e8c82;
 }
 
 .register-button {
   width: 100%;
   padding: 0.875rem;
   border-radius: 8px;
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
   font-weight: 600;
   border: none;
@@ -989,16 +989,16 @@ export default {
 }
 
 .dark-mode .register-button {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .register-button:hover {
-  background-color: #6d46e8;
+  background-color: #0b7068;
   transform: translateY(-1px);
 }
 
 .dark-mode .register-button:hover {
-  background-color: #8b5cf6;
+  background-color: #0e8c82;
 }
 
 .register-button:disabled {
@@ -1008,7 +1008,7 @@ export default {
 }
 
 .dark-mode .register-button:disabled {
-  background-color: #475569;
+  background-color: #3a3e46;
 }
 
 /* Terms checkbox */
@@ -1029,21 +1029,21 @@ export default {
   margin-top: 0.25rem;
   min-width: 1rem;
   height: 1rem;
-  accent-color: #7e5bef;
+  accent-color: #0e8c82;
 }
 
 .dark-mode .terms-container input {
-  accent-color: #a78bfa;
+  accent-color: #2dd4bf;
 }
 
 .terms-link {
-  color: #7e5bef;
+  color: #0e8c82;
   text-decoration: none;
   font-weight: 500;
 }
 
 .dark-mode .terms-link {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .terms-link:hover {
@@ -1063,13 +1063,13 @@ export default {
 }
 
 .auth-footer a {
-  color: #7e5bef;
+  color: #0e8c82;
   text-decoration: none;
   font-weight: 500;
 }
 
 .dark-mode .auth-footer a {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .auth-footer a:hover {
@@ -1121,7 +1121,7 @@ export default {
 }
 
 .input-group .input-status .available {
-  color: #10b981;
+  color: #0e8c82;
 }
 
 .input-group .input-status .taken {

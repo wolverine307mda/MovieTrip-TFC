@@ -15,6 +15,8 @@ class EmailService(
     private val emailSender: JavaMailSender,
     private val templateEngine: TemplateEngine
 ) {
+    private val logger = org.slf4j.LoggerFactory.getLogger(EmailService::class.java)
+
 
     fun sendWelcomeEmail(
         to: String,
@@ -73,7 +75,11 @@ class EmailService(
         helper.setTo(to)
         helper.setSubject(subject)
         helper.setText(htmlContent, true)
-        emailSender.send(message)
+        try {
+            emailSender.send(message)
+        } catch (e: Exception) {
+            logger.warn("No se pudo enviar el correo a {}: {}", to, e.message)
+        }
     }
 
     fun sendPasswordResetPinEmail(to: String, pin: String) {

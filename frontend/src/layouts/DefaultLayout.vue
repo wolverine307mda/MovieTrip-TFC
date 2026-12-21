@@ -23,7 +23,7 @@ export default {
     Footer
   },
   setup() {
-    const isDarkMode = ref(false);
+    const isDarkMode = ref(true);
 
     // Función para aplicar el modo oscuro
     const applyDarkMode = () => {
@@ -41,7 +41,7 @@ export default {
       const savedMode = localStorage.getItem('darkMode');
       const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-      isDarkMode.value = savedMode !== null ? JSON.parse(savedMode) : systemPrefersDark;
+      isDarkMode.value = true; // un único tema: cine nocturno
       applyDarkMode();
 
       // Escuchar cambios en la preferencia del sistema

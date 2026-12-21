@@ -213,7 +213,7 @@ class ProfesionalController(
     ): ResponseEntity<String> {
         // Borrar imagen anterior si existe y es de Firebase
         oldUrl?.let { url ->
-            val bucketPrefix = "https://storage-download.googleapis.com/movietrip-e3a91.appspot.com/"
+            val bucketPrefix = "/files/"
             if (url.startsWith(bucketPrefix)) {
                 val relativePath = url.removePrefix(bucketPrefix)
                 try {

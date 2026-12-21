@@ -86,9 +86,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-mail")
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
 
-    // 📌 Firebase
-    implementation("com.google.firebase:firebase-admin:9.2.0")
-    implementation("com.google.cloud:google-cloud-storage:2.27.0")
+    implementation("jakarta.annotation:jakarta.annotation-api")
 
     // 📌 Test y Contenedores
     testImplementation("com.ninja-squad:springmockk:4.0.0")

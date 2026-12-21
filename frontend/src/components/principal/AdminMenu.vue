@@ -425,7 +425,7 @@ export default {
 
 .nav-link.active {
   color: white;
-  background: linear-gradient(90deg, var(--color-primary), rgba(126, 91, 239, 0.3));
+  background: linear-gradient(90deg, var(--color-primary), rgba(14, 140, 130, 0.3));
 }
 
 .nav-link.active::after {
@@ -883,14 +883,14 @@ export default {
 /* Dark mode styles */
 .dark-mode .modal-content,
 .dark-mode .confirm-modal {
-  background-color: #2d3748;
+  background-color: #1c1f24;
   color: #f7fafc;
 }
 
 .dark-mode .modal-header,
 .dark-mode .confirm-header {
   background-color: var(--color-primary-dark);
-  border-bottom-color: #4a5568;
+  border-bottom-color: #2e3239;
 }
 
 .dark-mode .close-btn {
@@ -903,25 +903,25 @@ export default {
 
 .dark-mode .import-section h4 {
   color: #e2e8f0;
-  border-bottom-color: #4a5568;
+  border-bottom-color: #2e3239;
 }
 
 .dark-mode .no-backups {
-  background-color: #4a5568;
+  background-color: #2e3239;
   color: #cbd5e0;
 }
 
 .dark-mode .backup-list {
-  border-color: #4a5568;
+  border-color: #2e3239;
 }
 
 .dark-mode .backup-item {
-  border-bottom-color: #4a5568;
+  border-bottom-color: #2e3239;
   background-color: #1a202c;
 }
 
 .dark-mode .backup-item:hover {
-  background-color: #2d3748;
+  background-color: #1c1f24;
 }
 
 .dark-mode .backup-date {
@@ -941,25 +941,25 @@ export default {
 }
 
 .dark-mode .confirm-footer {
-  border-top-color: #4a5568;
+  border-top-color: #2e3239;
 }
 
 .dark-mode .cancel-btn {
-  background-color: #4a5568;
+  background-color: #2e3239;
   color: #e2e8f0;
 }
 
 .dark-mode .cancel-btn:hover {
-  background-color: #2d3748;
+  background-color: #1c1f24;
 }
 
 /* Variables de color */
 :root {
-  --color-primary: #7e5bef;
-  --color-primary-light: #9a7bff;
-  --color-primary-dark: #6d46e8;
-  --color-primary-darker: #4a2d9e;
-  --color-primary-darkest: #2a1a5e;
+  --color-primary: #0e8c82;
+  --color-primary-light: #2dd4bf;
+  --color-primary-dark: #0b7068;
+  --color-primary-darker: #14161a;
+  --color-primary-darkest: #0c0d10;
   --color-text-light: #f8f9fa;
 }
 

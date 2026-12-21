@@ -1,603 +1,245 @@
 ﻿<template>
-  <div class="home-page" :class="{ 'dark-mode': darkMode }">
-    <!-- Hero Section -->
-    <section class="hero-section dark-hero">
-      <div class="hero-content">
-        <h1 class="hero-title">
-          Bienvenido a <span class="text-gradient">MovieTrip</span>
-        </h1>
-        <p class="hero-subtitle">
-          Descubre los lugares donde se filmaron tus películas y series favoritas. ¡Explora el cine en todo el mundo!
+  <div class="home">
+    <!-- Portada -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Los sitios donde se rodó el cine</h1>
+        <p class="hero-lead">
+          Producciones, sagas y profesionales del cine y las series, con el lugar exacto donde se grabó cada escena.
         </p>
-        <div class="cta-buttons">
-          <router-link to="/producciones" class="btn btn-primary">
-            <i class="fas fa-film"></i> Explorar Producciones
+        <div class="hero-actions">
+          <router-link to="/producciones" class="btn-fill">Explorar producciones</router-link>
+          <button type="button" class="btn-ghost" @click="sorprendeme" :disabled="!todas.length">Sorpréndeme</button>
+        </div>
+        <dl class="hero-figures" v-if="totales.producciones">
+          <div><dt>producciones</dt><dd>{{ totales.producciones }}</dd></div>
+          <div><dt>profesionales</dt><dd>{{ totales.profesionales }}</dd></div>
+          <div><dt>sagas</dt><dd>{{ totales.sagas }}</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-wall" aria-hidden="true">
+        <div class="wall-col wall-col-a">
+          <img v-for="p in muro[0]" :key="p.id" :src="p.imagen" alt="" loading="eager" @error="ocultar" />
+        </div>
+        <div class="wall-col wall-col-b">
+          <img v-for="p in muro[1]" :key="p.id" :src="p.imagen" alt="" loading="eager" @error="ocultar" />
+        </div>
+        <div class="wall-col wall-col-c">
+          <img v-for="p in muro[2]" :key="p.id" :src="p.imagen" alt="" loading="eager" @error="ocultar" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Mejor valoradas -->
+    <section class="shelf" v-if="destacadas.length">
+      <div class="shelf-head">
+        <h2>Las mejor valoradas</h2>
+        <router-link to="/producciones" class="link-more">Ver todas</router-link>
+      </div>
+      <ul class="shelf-row">
+        <li v-for="p in destacadas" :key="p.id">
+          <router-link :to="`/produccion/${p.id}`" class="poster">
+            <span class="poster-img">
+              <img :src="p.imagen" :alt="`Póster de ${p.titulo}`" loading="lazy" @error="ocultar" />
+              <span class="poster-score" v-if="p.puntuacion"><i class="fas fa-star"></i> {{ Number(p.puntuacion).toFixed(1) }}</span>
+            </span>
+            <span class="poster-title">{{ p.titulo }}</span>
+            <span class="poster-meta">{{ anio(p.estreno) }} · {{ tipo(p.tipo) }}</span>
           </router-link>
-          <router-link to="/auth/login" class="btn btn-secondary">
-            <i class="fas fa-ghost"></i> Mi Cuenta
-          </router-link>
-        </div>
-      </div>
+        </li>
+      </ul>
     </section>
 
-    <!-- Featured Movies -->
-    <section class="featured-section">
-      <h2 class="section-title">Películas Destacadas</h2>
-      <div class="movies-grid" v-if="!isLoading">
-        <movie-card
-            v-for="movie in topRatedMovies"
-            :key="movie.id"
-            :movie="movie"
-            :dark-mode="darkMode"
-        />
-      </div>
-      <div v-else class="loading-movies">
-        <i class="fas fa-spinner fa-spin"></i> Cargando películas...
-      </div>
-
-      <div class="explore-more-container" style="text-align: center; margin-top: 2rem;">
-        <a
-            href="/general"
-            class="btn btn-primary explore-btn" style="font-weight: bold; font-size: 1.5rem; border: 2px solid #462152; color: #462152; background-color: transparent;"
-            :to="`/general`">
-          <i class="fas fa-map-marked-alt"></i> Explorar más
-        </a>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section class="features-section">
-      <h2 class="section-title">Características Principales</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-map-marked-alt"></i>
-          </div>
-          <h3>Mapas Interactivos</h3>
-          <p>Ubica en el mapa los escenarios más icónicos del cine y planea tu visita.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-info-circle"></i>
-          </div>
-          <h3>Información Detallada</h3>
-          <p>Datos completos sobre producciones, actores y curiosidades del rodaje.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-user-tie"></i>
-          </div>
-          <h3>Conoce a los Profesionales</h3>
-          <p>Descubre directores, actores y técnicos detrás de tus películas favoritas.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="testimonials-section">
-      <h2 class="section-title">Lo que dicen nuestros usuarios</h2>
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="testimonial-content">
-            <i class="fas fa-quote-left quote-icon"></i>
-            <p>La herramienta perfecta para los cinéfilos. Puedo ver exactamente dónde se filmaron mis películas favoritas. ¡Es increíble!</p>
-          </div>
-          <div class="testimonial-author">
-            <img src="https://media.licdn.com/dms/image/v2/D4E03AQFsmRNjOhDd0g/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1731593961716?e=2147483647&v=beta&t=-Nxy8gfE570J-DUIQwizU5vWMSiVmLl5rkFGUC2_3Xs" alt="Eva">
-            <div>
-              <h4>Eva</h4>
-              <p>Estudiante y Cinéfila</p>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-content">
-            <i class="fas fa-quote-left quote-icon"></i>
-            <p>¡Una app espectacular! Me encanta ver los lugares que aparecen en las películas. Definitivamente la recomiendo.</p>
-          </div>
-          <div class="testimonial-author">
-            <img src="https://media.licdn.com/dms/image/v2/D4E03AQGz-7Rm3kuq0A/profile-displayphoto-shrink_800_800/B4EZYFUfTYHkAg-/0/1743845980367?e=1752710400&v=beta&t=BlxjPpEivXduNMzDg7H2A1jXs3GLgEl2fW53qrL5FNU" alt="Andrea">
-            <div>
-              <h4>Andrea</h4>
-              <p>Viajera y amante del cine</p>
-            </div>
-          </div>
-        </div>
+    <!-- Tres puertas -->
+    <section class="doors">
+      <h2 class="doors-title">Entra por donde quieras</h2>
+      <div class="doors-grid">
+        <router-link to="/producciones" class="door door-big">
+          <img v-if="puertas.producciones" :src="puertas.producciones" alt="" loading="lazy" @error="ocultar" />
+          <span class="door-body">
+            <strong>Producciones</strong>
+            <span>Películas, series y cortos con su reparto y sus localizaciones de rodaje.</span>
+          </span>
+        </router-link>
+        <router-link to="/sagas" class="door">
+          <img v-if="puertas.sagas" :src="puertas.sagas" alt="" loading="lazy" @error="ocultar" />
+          <span class="door-body">
+            <strong>Sagas</strong>
+            <span>Todas las entregas de una misma historia, en orden.</span>
+          </span>
+        </router-link>
+        <router-link to="/general" class="door">
+          <img v-if="puertas.profesionales" :src="puertas.profesionales" alt="" loading="lazy" @error="ocultar" />
+          <span class="door-body">
+            <strong>Profesionales</strong>
+            <span>Actores, directores y equipo, con su filmografía.</span>
+          </span>
+        </router-link>
       </div>
     </section>
   </div>
 </template>
 
 <script>
-import MovieCard from '@/components/cards/MovieCard.vue';
 import axios from 'axios';
-import qs from 'qs';
 
 export default {
   name: 'HomePage',
-  components: {
-    MovieCard
-  },
-  props: {
-    darkMode: {
-      type: Boolean,
-      default: false
-    }
-  },
+  props: { darkMode: { type: Boolean, default: true } },
   data() {
     return {
-      currentSlide: 0,
-      slides: [
-        {
-          title: "Explora los lugares de tus películas favoritas",
-          subtitle: "Descubre ubicaciones icónicas del cine alrededor del mundo",
-          image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
-        },
-        {
-          title: "Planifica tu próxima aventura cinematográfica",
-          subtitle: "Encuentra y guarda los lugares que quieres visitar",
-          image: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80"
-        },
-        {
-          title: "Conoce las historias detrás de los rodajes",
-          subtitle: "Curiosidades y anécdotas de tus producciones favoritas",
-          image: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
-        }
-      ],
-      slideInterval: null,
-      topRatedMovies: [],
-      isLoading: true,
-      error: null
-    }
+      todas: [],
+      destacadas: [],
+      totales: { producciones: 0, profesionales: 0, sagas: 0 },
+      puertas: { producciones: '', sagas: '', profesionales: '' },
+    };
+  },
+  computed: {
+    // Tres columnas de pósters para el muro de la portada
+    muro() {
+      const conImagen = this.todas.filter(p => p.imagen);
+      const cols = [[], [], []];
+      conImagen.slice(0, 18).forEach((p, i) => cols[i % 3].push(p));
+      return cols.map(c => [...c, ...c]); // duplicado para que el desplazamiento no tenga saltos
+    },
   },
   methods: {
-    // Métodos para el slider
-    nextSlide() {
-      this.currentSlide = (this.currentSlide + 1) % this.slides.length;
-      this.resetAutoPlay();
+    ocultar(e) { e.target.style.visibility = 'hidden'; },
+    anio(f) { return f ? new Date(f).getFullYear() : ''; },
+    tipo(t) { return ({ PELICULA: 'Película', SERIE: 'Serie', CORTO: 'Corto' })[t] || t; },
+    sorprendeme() {
+      if (!this.todas.length) return;
+      const p = this.todas[Math.floor(Math.random() * this.todas.length)];
+      this.$router.push(`/produccion/${p.id}`);
     },
-    startAutoPlay() {
-      this.slideInterval = setInterval(this.nextSlide, 5000);
-    },
-    stopAutoPlay() {
-      clearInterval(this.slideInterval);
-    },
-    resetAutoPlay() {
-      this.stopAutoPlay();
-      this.startAutoPlay();
-    },
-
-    async fetchTopRatedMovies() {
-      this.isLoading = true;
-      this.error = null;
-
+    async cargar() {
       try {
-        // Configuración base de la petición
-        const config = {
-          params: {
-            page: 0,
-            size: 4,
-            sortField: 'puntuacion',
-            sortDirection: 'DESC', // Usar 'DESC' en mayúsculas según tu API
-            tipo: 'PELICULA'
-          },
+        const [prod, top, pro, sagas] = await Promise.all([
+          axios.get('/api/producciones/filtrar', { params: { page: 0, size: 60, sortField: 'estreno', sortDirection: 'DESC' } }),
+          axios.get('/api/producciones/filtrar', { params: { page: 0, size: 12, sortField: 'puntuacion', sortDirection: 'DESC' } }),
+          axios.get('/api/profesionales', { params: { page: 0, size: 1 } }),
+          axios.get('/api/sagas'),
+        ]);
+        this.todas = prod.data?.data || [];
+        this.destacadas = (top.data?.data || []).filter(p => p.imagen);
+        this.totales = {
+          producciones: prod.data?.totalItems || this.todas.length,
+          profesionales: pro.data?.totalItems || 0,
+          sagas: Array.isArray(sagas.data) ? sagas.data.length : 0,
         };
-
-        console.log('Configuración de la petición:', config);
-
-        const response = await axios.get('/api/producciones/filtrar', config);
-
-        console.log('Respuesta completa:', response);
-
-        // Manejo flexible de la respuesta
-        let moviesData = [];
-        if (response.data && Array.isArray(response.data.content)) {
-          // Si sigue estructura de paginación Spring
-          moviesData = response.data.content;
-        } else if (response.data && Array.isArray(response.data.data)) {
-          // Si es otra estructura
-          moviesData = response.data.data;
-        } else if (Array.isArray(response.data)) {
-          // Si la respuesta es directamente el array
-          moviesData = response.data;
-        }
-
-        this.topRatedMovies = moviesData.map(item => ({
-          id: item.id?.toString() || Math.random().toString(36).substr(2, 9),
-          title: item.titulo || 'Sin título',
-          type: item.tipo || 'PELICULA',
-          estreno: item.estreno || null,
-          duration: item.duracion || 120,
-          plot: item.sinopsis || 'Descripción no disponible',
-          imagen: item.imagen || this.getDefaultPoster(),
-          clasificacionEdad: item.clasificacionEdad || 'TP',
-          categorias: Array.isArray(item.categorias) ? item.categorias : [],
-          puntuacion: item.puntuacion ? parseFloat(item.puntuacion) : 0,
-          isFavorite: false,
-          year: item.estreno ? new Date(item.estreno).getFullYear() : 'N/A',
-          poster: item.imagen || this.getDefaultPoster()
-        }));
-
-      } catch (error) {
-        console.error('Error al obtener películas:', error);
-        this.error = 'No se pudieron cargar las películas destacadas';
-
-        // Datos de ejemplo para desarrollo
-        this.topRatedMovies = this.getSampleMovies();
-      } finally {
-        this.isLoading = false;
+        const lista = Array.isArray(sagas.data) ? sagas.data : [];
+        this.puertas.producciones = this.destacadas[0]?.imagen || '';
+        this.puertas.sagas = (lista.find(s => s.imagen) || {}).imagen || '';
+        const fotos = await axios.get('/api/profesionales', { params: { page: 0, size: 6 } });
+        this.puertas.profesionales = ((fotos.data?.data || []).find(p => p.foto) || {}).foto || '';
+      } catch (e) {
+        console.error('No se pudo cargar la portada', e);
       }
     },
   },
-  mounted() {
-    this.startAutoPlay();
-    this.fetchTopRatedMovies();
-  },
-  beforeUnmount() {
-    this.stopAutoPlay();
-  }
-}
+  mounted() { this.cargar(); },
+};
 </script>
 
 <style scoped>
-/* Variables y estilos base */
-:root {
-  --color-primary: #7e5bef;
-  --color-primary-light: #a78bfa;
-  --color-primary-dark: #6d46e8;
-  --color-secondary: #f8f9fa;
-  --color-text: #343a40;
-  --color-text-light: #f8f9fa;
-  --color-bg: #ffffff;
-  --color-bg-dark: #1a1a2e;
-  --color-card: #ffffff;
-  --color-card-dark: #2a2a3a;
-  --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
+.home { background: var(--mt-ground); color: var(--mt-ink); }
 
-.dark-mode {
-  --color-secondary: #2a2a3a;
-  --color-text: #e9ecef;
-  --color-bg: #121212;
-  --color-card: #2a2a3a;
-}
-
-.home-page {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  transition: var(--transition);
-  padding: 0;
-}
-
-/* Hero Section */
-.hero-section {
-  display: flex;
+/* ── Portada ─────────────────────────────── */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 72px);
   align-items: center;
-  height: 92vh;
-  padding: 4rem 2rem;
-  background: linear-gradient(135deg, #18182f, #0f0f1a);
-  color: #f8f9fa;
-  position: relative;
+  min-height: calc(100vh - 66px);
+  max-height: 920px;
+  padding: clamp(32px, 6vh, 80px) clamp(20px, 4vw, 56px);
   overflow: hidden;
 }
-
-.hero-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: url('https://images.unsplash.com/photo-1573614999645-e5f0f16ec15d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover;
-  opacity: 0.15;
-  z-index: 0;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 600px;
-}
-
-.dark-mode .explore-btn {
-  color: #fff !important;
-  border-color: #a78bfa !important;
-}
-
-.hero-title {
-  font-size: 3.5rem;
+.hero-text h1 {
+  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
+  line-height: .98;
   font-weight: 800;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin: 0 0 1.4rem;
+  max-width: 14ch;
 }
-
-.text-gradient {
-  background: linear-gradient(to right, #a78bfa, #7e5bef);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.hero-lead { font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--mt-ink-2); max-width: 36ch; margin: 0 0 2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-fill, .btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 28px; border-radius: 999px;
+  font: 600 1rem var(--mt-font); text-decoration: none; cursor: pointer;
+  transition: transform .18s ease, background-color .18s ease, border-color .18s ease;
 }
+.btn-fill { background: var(--mt-accent-fill); color: #fff; border: 2px solid var(--mt-accent-fill); }
+.btn-fill:hover { background: var(--mt-accent-deep); border-color: var(--mt-accent-deep); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--mt-ink); border: 2px solid #3a3e46; }
+.btn-ghost:hover:not(:disabled) { border-color: var(--mt-accent); color: var(--mt-accent); transform: translateY(-2px); }
+.btn-ghost:disabled { opacity: .5; cursor: default; }
+.btn-fill:active, .btn-ghost:active { transform: scale(.97); }
 
-.hero-subtitle {
-  font-size: 1.5rem;
-  margin-bottom: 2.5rem;
-  opacity: 0.9;
+.hero-figures { display: flex; gap: clamp(20px, 3vw, 44px); margin: 3rem 0 0; padding: 0; }
+.hero-figures div { display: flex; flex-direction: column-reverse; }
+.hero-figures dt { font-size: .95rem; color: var(--mt-ink-3); }
+.hero-figures dd { margin: 0; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+/* Muro de pósters */
+.hero-wall {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1vw, 16px);
+  height: min(78vh, 760px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  overflow: hidden;
 }
+.wall-col { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 16px); animation: sube 70s linear infinite; will-change: transform; }
+.wall-col-b { animation-direction: reverse; animation-duration: 85s; margin-top: -9%; }
+.wall-col-c { animation-duration: 95s; margin-top: -4%; }
+.wall-col img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: var(--mt-raised); display: block; }
+@keyframes sube { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 
-.cta-buttons {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
+/* ── Estantería ──────────────────────────── */
+.shelf { padding: clamp(56px, 9vw, 120px) 0 0; }
+.shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 0 clamp(20px, 4vw, 56px); margin-bottom: 28px; }
+.shelf h2, .doors-title { font-size: clamp(1.9rem, 4vw, 3.4rem); font-weight: 750; letter-spacing: -0.035em; margin: 0; line-height: 1.05; }
+.link-more { color: var(--mt-accent); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.link-more:hover { text-decoration: underline; }
+.shelf-row {
+  display: flex; gap: clamp(12px, 1.6vw, 24px); list-style: none; margin: 0; padding: 0 clamp(20px, 4vw, 56px) 8px;
+  overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: clamp(20px, 4vw, 56px);
 }
+.shelf-row li { flex: 0 0 clamp(150px, 17vw, 250px); scroll-snap-align: start; }
+.poster { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
+.poster-img { position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; background: var(--mt-raised); margin-bottom: 8px; }
+.poster-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.poster:hover .poster-img img { transform: scale(1.05); }
+.poster-score { position: absolute; left: 10px; bottom: 10px; display: inline-flex; gap: 5px; align-items: center; padding: 4px 10px; border-radius: 999px; background: rgba(12, 13, 16, .82); font-weight: 650; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.poster-score i { color: var(--mt-amber); font-size: .75rem; }
+.poster-title { font-weight: 650; font-size: 1.05rem; line-height: 1.25; }
+.poster-meta { color: var(--mt-ink-3); font-size: .9rem; }
 
-.btn {
-  padding: 0.8rem 1.8rem;
-  border-radius: 50px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: var(--transition);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+/* ── Tres puertas ────────────────────────── */
+.doors { padding: clamp(72px, 10vw, 150px) clamp(20px, 4vw, 56px) clamp(72px, 10vw, 150px); }
+.doors-title { margin-bottom: 32px; max-width: 14ch; }
+.doors-grid { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); min-height: clamp(420px, 56vw, 640px); }
+.door { position: relative; display: flex; align-items: flex-end; overflow: hidden; border-radius: 18px; background: var(--mt-surface); color: #fff; text-decoration: none; isolation: isolate; }
+.door-big { grid-row: 1 / span 2; }
+.door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.door::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(8, 9, 11, .55); transition: background-color .3s ease; }
+.door:hover img { transform: scale(1.05); }
+.door:hover::after { background: rgba(8, 9, 11, .38); }
+.door-body { display: flex; flex-direction: column; gap: 6px; padding: clamp(18px, 2.4vw, 36px); max-width: 38ch; }
+.door-body strong { font-size: clamp(1.6rem, 3vw, 2.8rem); letter-spacing: -0.035em; line-height: 1; }
+.door-body span { color: #e6e3dc; font-size: 1rem; line-height: 1.45; }
+
+/* ── Móvil ───────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; max-height: none; padding-top: 28px; }
+  .hero-wall { height: 340px; order: -1; }
+  .hero-text h1 { max-width: 12ch; }
+  .doors-grid { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
+  .door, .door-big { grid-row: auto; min-height: 220px; }
+  .door-big { min-height: 320px; }
 }
-
-.btn-primary {
-  background-color: var(--color-primary);
-  color: white;
-  border: 2px solid var(--color-primary);
-}
-
-.btn-primary:hover {
-  background-color: var(--color-primary-dark);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(126, 91, 239, 0.3);
-}
-
-.btn-secondary {
-  background-color: transparent;
-  color: white;
-  border: 2px solid white;
-}
-
-.btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  transform: translateY(-3px);
-}
-
-/* Featured Movies */
-.featured-section {
-  padding: 4rem 2rem;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.section-title {
-  font-size: 2.5rem;
-  text-align: center;
-  margin-bottom: 3rem;
-  position: relative;
-  color: var(--color-primary);
-}
-
-.section-title::after {
-  content: '';
-  display: block;
-  width: 80px;
-  height: 4px;
-  background: linear-gradient(to right, var(--color-primary), var(--color-primary-light));
-  margin: 1rem auto 0;
-  border-radius: 2px;
-}
-
-/* Features Section */
-.features-section {
-  padding: 4rem 2rem;
-  background-color: #eceaea;
-  transition: background-color 0.3s ease-in-out;
-}
-
-.dark-mode .features-section {
-  background-color: var(--color-secondary);
-}
-
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.feature-card {
-  background-color: var(--color-card);
-  padding: 2rem;
-  border-radius: 12px;
-  text-align: center;
-  transition: var(--transition);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-}
-
-.feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-}
-
-.feature-icon {
-  font-size: 2.5rem;
-  color: var(--color-primary);
-  margin-bottom: 1.5rem;
-}
-
-.feature-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: var(--color-primary);
-}
-
-.feature-card p {
-  color: var(--color-text);
-  opacity: 0.9;
-}
-
-/* Testimonials */
-.testimonials-section {
-  padding: 4rem 2rem;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-}
-
-.testimonial-card {
-  background-color: var(--color-card);
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-  transition: var(--transition);
-}
-
-.testimonial-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-}
-
-.quote-icon {
-  font-size: 2rem;
-  color: var(--color-primary);
-  opacity: 0.3;
-  margin-bottom: 1rem;
-}
-
-.testimonial-content p {
-  font-style: italic;
-  margin-bottom: 1.5rem;
-  position: relative;
-}
-
-.testimonial-author {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.testimonial-author img {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.testimonial-author h4 {
-  margin-bottom: 0.2rem;
-  color: var(--color-primary);
-}
-
-.testimonial-author p {
-  font-size: 0.9rem;
-  opacity: 0.8;
-}
-
-.dark-mode .feature-card,
-.dark-mode .testimonial-card{
-  background-color: var(--color-card-dark);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-}
-
-.dark-mode .feature-card:hover,
-.dark-mode .testimonial-card:hover {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-}
-
-/* Responsive */
-@media (min-width: 768px) {
-  .hero-section {
-    padding: 4rem;
-  }
-
-  .hero-title {
-    font-size: 4rem;
-  }
-}
-
-@media (min-width: 992px) {
-  .hero-section {
-    min-height: 90vh;
-  }
-
-  .section-title {
-    font-size: 3rem;
-  }
-}
-
-.slider-indicators button {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: none;
-  background-color: rgba(255, 255, 255, 0.4);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 0;
-}
-
-
-/* Transiciones suaves para cambios de tema */
-.home-page,
-.hero-section,
-.hero-content,
-.section-title,
-.feature-card,
-.testimonial-card {
-  transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease;
-}
-
-/* Fondo suave al cambiar de modo */
-.dark-mode .home-page {
-  background-color: var(--color-bg);
-}
-
-.dark-mode .hero-section,
-.dark-mode .feature-card,
-.dark-mode .testimonial-card {
-  background-color: var(--color-card-dark);
-  color: var(--color-text);
-}
-
-.feature-card,
-.testimonial-card {
-  border: 1px solid transparent;
-}
-
-.dark-mode .feature-card,
-.dark-mode .testimonial-card {
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-.movies-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 2rem;
-  padding: 1rem;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.loading-movies {
-  text-align: center;
-  padding: 2rem;
-  font-size: 1.2rem;
-  color: #666;
-}
-
-@media (max-width: 768px) {
-  .movies-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  }
-}
+@media (prefers-reduced-motion: reduce) { .wall-col { animation: none; } }
 </style>

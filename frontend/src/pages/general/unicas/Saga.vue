@@ -235,29 +235,29 @@ export default {
 <style scoped>
 /* Estilos base */
 :root {
-  --color-primary: #7e5bef;
-  --color-primary-light: #a78bfa;
-  --color-primary-dark: #6d46e8;
+  --color-primary: #0e8c82;
+  --color-primary-light: #2dd4bf;
+  --color-primary-dark: #0b7068;
   --color-secondary: #f8f9fa;
   --color-text: #343a40;
   --color-text-light: #f8f9fa;
   --color-bg: #ffffff;
   --color-bg-dark: #121212;
   --color-card: #ffffff;
-  --color-card-dark: #1e1e2e;
+  --color-card-dark: #14161a;
   --color-border: #e1e4e8;
-  --color-border-dark: #2d3748;
+  --color-border-dark: #1c1f24;
   --transition: all 0.3s ease;
   --modal-bg: rgba(0, 0, 0, 0.8);
   --modal-bg-dark: rgba(0, 0, 0, 0.9);
 }
 
 .dark-mode {
-  --color-secondary: #2a2a3a;
+  --color-secondary: #1c1f24;
   --color-text: #e9ecef;
   --color-bg: #121212;
-  --color-card: #1e1e2e;
-  --color-border: #2d3748;
+  --color-card: #14161a;
+  --color-border: #1c1f24;
   --modal-bg: rgba(20, 20, 30, 0.95);
 }
 
@@ -372,7 +372,7 @@ export default {
 }
 
 .badge.status {
-  background-color: rgba(126, 91, 239, 0.8);
+  background-color: rgba(14, 140, 130, 0.8);
 }
 
 .saga-info {

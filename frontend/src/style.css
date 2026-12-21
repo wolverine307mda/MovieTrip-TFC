@@ -10,32 +10,32 @@
   -moz-osx-font-smoothing: grayscale;
 
   /* Colores para modo claro */
-  --color-primary: #7e5bef;
-  --color-primary-light: #a78bfa;
-  --color-primary-dark: #6d46e8;
-  --color-text: #1e293b;
+  --color-primary: #0e8c82;
+  --color-primary-light: #2dd4bf;
+  --color-primary-dark: #0b7068;
+  --color-text: #16181c;
   --color-text-secondary: #64748b;
   --color-text-light: #383838;
   --color-bg: #f8fafc;
-  --color-bg-dark: #0f172a;
+  --color-bg-dark: #0c0d10;
   --color-bg-secondary: #f1f5f9;
   --color-card: #ffffff;
-  --color-card-dark: #1e293b;
+  --color-card-dark: #16181c;
   --color-input-bg: #ffffff;
   --color-input-border: #e2e8f0;
-  --color-link: #7e5bef;
+  --color-link: #0e8c82;
 }
 
 /* Modo oscuro */
 .dark {
   --color-text: #f8fafc;
   --color-text-secondary: #94a3b8;
-  --color-bg: #0f172a;
-  --color-bg-secondary: #1e293b;
+  --color-bg: #0c0d10;
+  --color-bg-secondary: #16181c;
   --color-card: #1e1b4b;
   --color-input-bg: #312e81;
   --color-input-border: #4338ca;
-  --color-link: #a78bfa;
+  --color-link: #2dd4bf;
 }
 
 a {
@@ -90,7 +90,7 @@ button:focus-visible {
 }
 
 .main-content {
-  background-color: #2d1b55; /* mismo fondo de transición */
+  background-color: #14161a; /* mismo fondo de transición */
   transition: background-color 0.3s ease, color 0.3s ease;
   min-height: 100vh;
 }
@@ -108,7 +108,7 @@ button:focus-visible {
 .vue-toast--success {
   background: #e0f8f1 !important;
   color: #05603a !important;
-  border-left: 6px solid #10b981 !important;
+  border-left: 6px solid #0e8c82 !important;
 }
 
 .vue-toast--error {

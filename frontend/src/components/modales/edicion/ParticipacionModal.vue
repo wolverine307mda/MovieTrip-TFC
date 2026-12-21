@@ -293,7 +293,7 @@ export default {
 }
 
 .dark-mode .modal-card {
-  background-color: #1e293b;
+  background-color: #16181c;
 }
 
 .modal-header {
@@ -380,7 +380,7 @@ export default {
 .form-textarea:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(126, 91, 239, 0.3);
+  box-shadow: 0 0 0 3px rgba(14, 140, 130, 0.3);
 }
 
 .form-input.disabled {
@@ -619,47 +619,47 @@ export default {
   --modal-bg: #ffffff;
   --modal-header-bg: #f8fafc;
   --modal-border: #e2e8f0;
-  --modal-text: #1e293b;
+  --modal-text: #16181c;
   --modal-close: #64748b;
   --modal-close-hover: #ef4444;
   --input-bg: #ffffff;
   --input-border: #e2e8f0;
-  --input-text: #1e293b;
+  --input-text: #16181c;
   --disabled-bg: #f1f5f9;
   --hover-bg: #f8fafc;
-  --primary-color: #7e5bef;
-  --primary-hover: #6d46e8;
+  --primary-color: #0e8c82;
+  --primary-hover: #0b7068;
   --danger-color: #ef4444;
   --secondary-bg: #f1f5f9;
   --secondary-text: #64748b;
   --secondary-hover: #e2e8f0;
   --text-secondary: #64748b;
-  --text-primary: #1e293b;
+  --text-primary: #16181c;
   --card-bg: #ffffff;
   --border-color: #e2e8f0;
 }
 
 .dark-mode {
-  --modal-bg: #1e293b;
-  --modal-header-bg: #0f172a;
-  --modal-border: #334155;
+  --modal-bg: #16181c;
+  --modal-header-bg: #0c0d10;
+  --modal-border: #262a31;
   --modal-text: #f8fafc;
   --modal-close: #94a3b8;
   --modal-close-hover: #ef4444;
-  --input-bg: #1e293b;
-  --input-border: #334155;
+  --input-bg: #16181c;
+  --input-border: #262a31;
   --input-text: #f8fafc;
-  --disabled-bg: #334155;
-  --hover-bg: #1e293b;
-  --primary-color: #8b5cf6;
-  --primary-hover: #7c3aed;
-  --secondary-bg: #334155;
+  --disabled-bg: #262a31;
+  --hover-bg: #16181c;
+  --primary-color: #0e8c82;
+  --primary-hover: #0b7068;
+  --secondary-bg: #262a31;
   --secondary-text: #94a3b8;
-  --secondary-hover: #475569;
+  --secondary-hover: #3a3e46;
   --text-secondary: #94a3b8;
   --text-primary: #f8fafc;
-  --card-bg: #1e293b;
-  --border-color: #334155;
+  --card-bg: #16181c;
+  --border-color: #262a31;
 }
 
 /* Responsive */

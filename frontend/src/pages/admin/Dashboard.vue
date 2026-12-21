@@ -547,9 +547,9 @@ export default {
 <style scoped>
 :root {
   /* Colores base */
-  --primary-color: #7e5bef;
-  --primary-hover: #6d46e8;
-  --success-color: #10b981;
+  --primary-color: #0e8c82;
+  --primary-hover: #0b7068;
+  --success-color: #0e8c82;
   --danger-color: #ef4444;
   --warning-color: #f59e0b;
   --info-color: #3b82f6;
@@ -559,37 +559,37 @@ export default {
   --card-bg: #ffffff;
   --card-header-bg: #f8fafc;
   --border-color: #e2e8f0;
-  --text-primary: #1e293b;
+  --text-primary: #16181c;
   --text-secondary: #64748b;
   --shadow-color: rgba(0, 0, 0, 0.05);
-  --hover-shadow-color: rgba(126, 91, 239, 0.1);
+  --hover-shadow-color: rgba(14, 140, 130, 0.1);
   --overlay-bg: rgba(0, 0, 0, 0.7);
-  --production-item-bg: rgba(126, 91, 239, 0.03);
-  --stat-icon-bg: rgba(126, 91, 239, 0.1);
-  --progress-bg: rgba(126, 91, 239, 0.1);
+  --production-item-bg: rgba(14, 140, 130, 0.03);
+  --stat-icon-bg: rgba(14, 140, 130, 0.1);
+  --progress-bg: rgba(14, 140, 130, 0.1);
 }
 
 .dark-mode {
   /* Colores modo oscuro */
-  --primary-color: #8b5cf6;
-  --primary-hover: #7c3aed;
-  --success-color: #10b981;
+  --primary-color: #0e8c82;
+  --primary-hover: #0b7068;
+  --success-color: #0e8c82;
   --danger-color: #ef4444;
   --warning-color: #f59e0b;
   --info-color: #3b82f6;
 
-  --bg-color: #0f172a;
-  --card-bg: #1e293b;
-  --card-header-bg: #1e293b;
-  --border-color: #334155;
+  --bg-color: #0c0d10;
+  --card-bg: #16181c;
+  --card-header-bg: #16181c;
+  --border-color: #262a31;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --shadow-color: rgba(0, 0, 0, 0.2);
-  --hover-shadow-color: rgba(139, 92, 246, 0.2);
-  --overlay-bg: rgba(15, 23, 42, 0.9);
-  --production-item-bg: rgba(139, 92, 246, 0.08);
-  --stat-icon-bg: rgba(139, 92, 246, 0.2);
-  --progress-bg: rgba(139, 92, 246, 0.2);
+  --hover-shadow-color: rgba(14, 140, 130, 0.2);
+  --overlay-bg: rgba(12, 13, 16, 0.9);
+  --production-item-bg: rgba(14, 140, 130, 0.08);
+  --stat-icon-bg: rgba(14, 140, 130, 0.2);
+  --progress-bg: rgba(14, 140, 130, 0.2);
 }
 
 .dashboard-content {
@@ -632,7 +632,7 @@ export default {
   width: 50px;
   height: 50px;
   border-radius: 12px;
-  background: rgba(126, 91, 239, 0.1);
+  background: rgba(14, 140, 130, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -660,7 +660,7 @@ export default {
   left: 0;
   width: 100%;
   height: 4px;
-  background: rgba(126, 91, 239, 0.1);
+  background: rgba(14, 140, 130, 0.1);
 }
 
 .progress-bar {
@@ -675,14 +675,14 @@ export default {
   left: 0;
   width: 100%;
   height: 4px;
-  background: rgba(126, 91, 239, 0.1);
+  background: rgba(14, 140, 130, 0.1);
   overflow: hidden;
 }
 
 .loading-bar {
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, transparent, rgba(126, 91, 239, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(14, 140, 130, 0.5), transparent);
   animation: loading 1.5s infinite;
 }
 
@@ -956,7 +956,7 @@ export default {
 }
 
 .badge.documental {
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(14, 140, 130, 0.1);
 }
 
 .badge.cortometraje {
@@ -991,7 +991,7 @@ export default {
 .category-tag {
   font-size: 0.7rem;
   padding: 3px 8px;
-  background: rgba(126, 91, 239, 0.1);
+  background: rgba(14, 140, 130, 0.1);
   color: var(--primary-color);
   border-radius: 20px;
 }
@@ -1103,7 +1103,7 @@ export default {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(126, 91, 239, 0.1);
+  background: rgba(14, 140, 130, 0.1);
   border: none;
   color: var(--primary-color);
   display: flex;
@@ -1140,7 +1140,7 @@ export default {
   gap: 15px;
   padding: 15px;
   border-radius: 10px;
-  background: rgba(126, 91, 239, 0.05);
+  background: rgba(14, 140, 130, 0.05);
   border: 1px solid var(--border-color);
   transition: all 0.3s ease;
 }
@@ -1154,7 +1154,7 @@ export default {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(126, 91, 239, 0.1);
+  background: rgba(14, 140, 130, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1252,7 +1252,7 @@ export default {
 .form-group input:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 2px rgba(126, 91, 239, 0.2);
+  box-shadow: 0 0 0 2px rgba(14, 140, 130, 0.2);
 }
 
 .form-actions {

@@ -283,7 +283,7 @@ class ProduccionController(
 
         // Eliminar imagen anterior si es de Firebase
         produccion.imagen?.let { urlAnterior ->
-            val bucketPrefix = "https://storage-download.googleapis.com/movietrip-e3a91.appspot.com/"
+            val bucketPrefix = "/files/"
             if (urlAnterior.startsWith(bucketPrefix)) {
                 val relativePath = urlAnterior.removePrefix(bucketPrefix)
                 try {

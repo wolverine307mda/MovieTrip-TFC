@@ -5,7 +5,7 @@
     <!-- Encabezado con título y modo oscuro -->
     <div class="header-section">
       <h1 class="main-title">
-        <i class="fas fa-film"></i> Catálogo de Películas
+        Catálogo de producciones
       </h1>
     </div>
 
@@ -538,17 +538,7 @@ export default {
   font-family: 'Poppins', sans-serif;
   min-height: 100vh;
   position: relative;
-  background: linear-gradient(-45deg,
-  #4b0082,
-  #ff6b00,
-  #6a0dad,
-  #e85d04,
-  #8a2be2,
-  #ff8800,
-  #9d4edd,
-  #f48c06);
-  background-size: 500% 500%;
-  animation: gradientBackground 50s ease infinite;
+  background: var(--mt-ground);
   transition: background 0.3s ease;
 }
 
@@ -585,7 +575,7 @@ export default {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #4299e1;
+  background: #0e8c82;
   cursor: pointer;
   pointer-events: auto;
 }
@@ -594,7 +584,7 @@ export default {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #4299e1;
+  background: #0e8c82;
   cursor: pointer;
   pointer-events: auto;
 }
@@ -635,7 +625,7 @@ export default {
 }
 
 .dark-mode .filter-section {
-  border-bottom-color: #4a5568;
+  border-bottom-color: #2e3239;
 }
 
 .section-header {
@@ -674,17 +664,17 @@ export default {
 .dark-mode .type-options button,
 .dark-mode .category-tags button,
 .dark-mode .rating-options button {
-  background: #4a5568;
-  border-color: #4a5568;
+  background: #2e3239;
+  border-color: #2e3239;
   color: white;
 }
 
 .type-options button.active,
 .category-tags button.active,
 .rating-options button.active {
-  background: #4299e1;
+  background: #0e8c82;
   color: white;
-  border-color: #4299e1;
+  border-color: #0e8c82;
 }
 
 .input-group {
@@ -704,8 +694,8 @@ export default {
 }
 
 .dark-mode .input-group input {
-  background: #4a5568;
-  border-color: #4a5568;
+  background: #2e3239;
+  border-color: #2e3239;
   color: white;
 }
 
@@ -734,7 +724,7 @@ export default {
 }
 
 .apply-btn {
-  background: #4299e1;
+  background: #0e8c82;
   color: white;
   border: none;
 }

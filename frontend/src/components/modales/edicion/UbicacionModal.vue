@@ -230,7 +230,7 @@ export default {
 }
 
 .dark-mode .modal-container {
-  background: #1e293b;
+  background: #16181c;
   color: white;
 }
 
@@ -243,7 +243,7 @@ export default {
 }
 
 .dark-mode .modal-header {
-  border-bottom-color: #334155;
+  border-bottom-color: #262a31;
 }
 
 .modal-header h2 {
@@ -292,25 +292,25 @@ export default {
   border-radius: 8px;
   border: 1px solid #e2e8f0;
   background: white;
-  color: #1e293b;
+  color: #16181c;
   transition: all 0.3s ease;
 }
 
 .dark-mode .form-group input {
-  background: #334155;
-  border-color: #475569;
+  background: #262a31;
+  border-color: #3a3e46;
   color: white;
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: #7e5bef;
-  box-shadow: 0 0 0 2px rgba(126, 91, 239, 0.2);
+  border-color: #0e8c82;
+  box-shadow: 0 0 0 2px rgba(14, 140, 130, 0.2);
 }
 
 .dark-mode .form-group input:focus {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+  border-color: #0e8c82;
+  box-shadow: 0 0 0 2px rgba(14, 140, 130, 0.2);
 }
 
 .form-row {
@@ -330,7 +330,7 @@ export default {
 }
 
 .dark-mode .map-preview {
-  border-color: #334155;
+  border-color: #262a31;
 }
 
 .preview-map {
@@ -368,12 +368,12 @@ export default {
 .btn-cancel {
   background: white;
   border: 1px solid #e2e8f0;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .btn-cancel {
-  background: #334155;
-  border-color: #475569;
+  background: #262a31;
+  border-color: #3a3e46;
   color: white;
 }
 
@@ -384,19 +384,19 @@ export default {
 }
 
 .btn-save {
-  background: #7e5bef;
-  border: 1px solid #7e5bef;
+  background: #0e8c82;
+  border: 1px solid #0e8c82;
   color: white;
 }
 
 .dark-mode .btn-save {
-  background: #8b5cf6;
-  border-color: #8b5cf6;
+  background: #0e8c82;
+  border-color: #0e8c82;
 }
 
 .btn-save:hover {
-  background: #6d46e8;
-  border-color: #6d46e8;
+  background: #0b7068;
+  border-color: #0b7068;
 }
 
 @keyframes fadeIn {

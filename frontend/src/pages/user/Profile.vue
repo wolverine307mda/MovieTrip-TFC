@@ -175,7 +175,7 @@ export default {
   align-items: center;
   min-height: 100vh;
   padding: 2rem;
-  background-image: url("https://images.unsplash.com/photo-1573614999645-e5f0f16ec15d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background: var(--mt-surface);
   background-attachment: fixed;
   background-size: cover;
   background-position: center;
@@ -194,7 +194,7 @@ export default {
 .dark-mode .profile-card {
   background-color: rgba(30, 30, 30, 0.98);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  border-color: rgba(167, 139, 250, 0.2);
+  border-color: rgba(45, 212, 191, 0.2);
   color: #e2e8f0;
 }
 
@@ -212,7 +212,7 @@ export default {
 }
 
 .dark-mode .toggle-dark {
-  color: #a78bfa;
+  color: #2dd4bf;
 }
 
 .toggle-dark:hover {
@@ -231,11 +231,11 @@ export default {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #7e5bef;
+  border: 3px solid #0e8c82;
 }
 
 .dark-mode .avatar-img {
-  border-color: #a78bfa;
+  border-color: #2dd4bf;
 }
 
 .btn-edit-avatar {
@@ -245,7 +245,7 @@ export default {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
   border: none;
   display: flex;
@@ -255,14 +255,14 @@ export default {
 }
 
 .dark-mode .btn-edit-avatar {
-  background-color: #a78bfa;
+  background-color: #2dd4bf;
 }
 
 .profile-title {
   font-size: 1.75rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .profile-title {
@@ -283,11 +283,11 @@ export default {
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid #e2e8f0;
-  color: #7e5bef;
+  color: #0e8c82;
 }
 
 .dark-mode .section-title {
-  color: #a78bfa;
+  color: #2dd4bf;
   border-bottom-color: #4338ca;
 }
 
@@ -315,7 +315,7 @@ export default {
 .info-item p {
   margin: 0;
   font-weight: 500;
-  color: #1e293b;
+  color: #16181c;
 }
 
 .dark-mode .info-item p {

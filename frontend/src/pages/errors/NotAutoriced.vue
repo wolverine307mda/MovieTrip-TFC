@@ -77,8 +77,8 @@ export default {
     },
     getRandomBubbleColor() {
       const colors = [
-        'rgba(126, 91, 239, 0.5)',
-        'rgba(167, 139, 250, 0.4)',
+        'rgba(14, 140, 130, 0.5)',
+        'rgba(45, 212, 191, 0.4)',
         'rgba(200, 181, 246, 0.3)',
         'rgba(232, 223, 253, 0.2)'
       ];
@@ -90,7 +90,7 @@ export default {
 
 <style scoped>
 .not-found-container {
-  background: url('@/assets/fondo_home.jpg') center/cover no-repeat;
+  background: var(--mt-ground);
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -112,7 +112,7 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(42, 16, 58, 0.85) 0%, rgba(18, 18, 24, 0.85) 100%);
+  background: linear-gradient(135deg, rgba(12, 13, 16, 0.85) 0%, rgba(18, 18, 24, 0.85) 100%);
   z-index: 0;
   opacity: 0;
   transition: opacity 1.5s ease-in-out;
@@ -148,7 +148,7 @@ export default {
 .home-btn {
   top: 30px;
   left: 30px;
-  background-color: #7e5bef;
+  background-color: #0e8c82;
 }
 
 /* Animación de burbujas */
@@ -380,14 +380,14 @@ export default {
 }
 
 .home-button {
-  background-color: #7e5bef;
+  background-color: #0e8c82;
   color: white;
 }
 
 .home-button:hover {
-  background-color: #6d46e8;
+  background-color: #0b7068;
   transform: translateY(-3px);
-  box-shadow: 0 10px 15px rgba(126, 91, 239, 0.3);
+  box-shadow: 0 10px 15px rgba(14, 140, 130, 0.3);
 }
 
 .back-button {

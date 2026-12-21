@@ -1,6 +1,7 @@
 ﻿<template>
   <div class="admin-layout" :class="{ 'sidebar-collapsed': isCollapsed, 'dark-mode': darkMode }">
     <AdminMenu :is-collapsed="isCollapsed" :dark-mode="darkMode" @toggle-sidebar="toggleSidebar" @logout="logout"/>
+    <div v-if="isMobile && !isCollapsed" class="sidebar-backdrop" @click="isCollapsed = true"></div>
     <main class="main-admin-content">
       <header class="topbar">
         <div class="topbar-left">
@@ -25,8 +26,9 @@
 </template>
 
 <script>
-import { computed, onMounted, ref, onBeforeUnmount } from 'vue'
+import { computed, onMounted, ref, watch, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
+import '@/assets/styles/admin-movil.css'
 import { useAuthStore } from '@/stores/auth'
 import AdminMenu from '@/components/principal/AdminMenu.vue'
 
@@ -36,7 +38,9 @@ export default {
   setup() {
     const authStore = useAuthStore()
     const router = useRouter()
-    const isCollapsed = ref(false)
+    const mq = window.matchMedia('(max-width: 992px)')
+    const isMobile = ref(mq.matches)
+    const isCollapsed = ref(mq.matches)
     const darkMode = ref(false)
     const showDropdown = ref(false)
     const userProfile = ref(null)
@@ -51,7 +55,7 @@ export default {
 
     const toggleSidebar = () => {
       isCollapsed.value = !isCollapsed.value
-      localStorage.setItem('sidebarCollapsed', isCollapsed.value)
+      if (!isMobile.value) localStorage.setItem('sidebarCollapsed', isCollapsed.value)
     }
 
     const toggleDarkMode = () => {
@@ -89,18 +93,47 @@ export default {
     const loadDarkModePreference = () => {
       const savedMode = localStorage.getItem('darkMode')
       const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-      darkMode.value = savedMode !== null ? savedMode === 'true' : systemPrefersDark
+      darkMode.value = true // un único tema: cine nocturno
       document.body.classList.toggle('dark-mode', darkMode.value)
     }
 
     const loadSidebarPreference = () => {
       const savedSidebarState = localStorage.getItem('sidebarCollapsed')
-      if (savedSidebarState !== null) {
+      if (isMobile.value) {
+        isCollapsed.value = true
+      } else if (savedSidebarState !== null) {
         isCollapsed.value = savedSidebarState === 'true'
       }
     }
 
+    // En móvil el cajón se cierra al navegar y al cambiar el tamaño
+    const onBreakpoint = (e) => {
+      isMobile.value = e.matches
+      isCollapsed.value = e.matches ? true : localStorage.getItem('sidebarCollapsed') === 'true'
+    }
+    watch(() => router.currentRoute.value.fullPath, () => { if (isMobile.value) isCollapsed.value = true })
+
+    // Etiqueta cada celda con el título de su columna (para verlas como tarjetas en móvil)
+    const etiquetarTablas = () => {
+      document.querySelectorAll('.main-admin-content table').forEach(tabla => {
+        const cab = [...tabla.querySelectorAll('thead th')].map(th => th.textContent.trim())
+        if (!cab.length) return
+        tabla.querySelectorAll('tbody tr').forEach(tr => {
+          [...tr.children].forEach((td, i) => {
+            if (td.hasAttribute('colspan')) return
+            const label = cab[i]
+            if (label && td.getAttribute('data-label') !== label) td.setAttribute('data-label', label)
+          })
+        })
+      })
+    }
+    let observador = null
+
     onMounted(async () => {
+      mq.addEventListener('change', onBreakpoint)
+      observador = new MutationObserver(etiquetarTablas)
+      observador.observe(document.body, { childList: true, subtree: true })
+      etiquetarTablas()
       try {
         if (!authStore.isAuthenticated) {
           await authStore.checkAuth()
@@ -120,10 +153,13 @@ export default {
     })
 
     onBeforeUnmount(() => {
+      mq.removeEventListener('change', onBreakpoint)
+      if (observador) observador.disconnect()
       document.removeEventListener('click', closeDropdown)
     })
 
     return {
+      isMobile,
       isCollapsed,
       darkMode,
       showDropdown,
@@ -144,18 +180,18 @@ export default {
 
 <style>
 :root {
-  --color-primary: #7e5bef;
-  --color-primary-light: #9a7bff;
-  --color-primary-dark: #6d46e8;
-  --color-primary-darker: #4a2d9e;
-  --color-primary-darkest: #2a1a5e;
+  --color-primary: #0e8c82;
+  --color-primary-light: #2dd4bf;
+  --color-primary-dark: #0b7068;
+  --color-primary-darker: #14161a;
+  --color-primary-darkest: #0c0d10;
   --color-secondary: #f8f9fa;
   --color-text: #343a40;
   --color-text-light: #f8f9fa;
   --color-bg: #f5f7fa;
   --color-bg-dark: #121212;
   --color-card: #ffffff;
-  --color-card-dark: #1e1e2d;
+  --color-card-dark: #14161a;
   --color-topbar: #ffffff;
   --color-topbar-dark: var(--color-primary-darkest);
   --sidebar-width: 260px;
@@ -166,7 +202,7 @@ export default {
 }
 
 .dark-mode {
-  --color-secondary: #2a2a3a;
+  --color-secondary: #1c1f24;
   --color-text: #e9ecef;
   --color-bg: var(--color-bg-dark);
   --color-card: var(--color-card-dark);
@@ -303,7 +339,7 @@ export default {
 
 .user-profile:hover .avatar {
   transform: scale(1.1);
-  box-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.5);
 }
 
 .user-name {

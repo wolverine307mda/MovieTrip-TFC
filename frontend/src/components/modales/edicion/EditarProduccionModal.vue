@@ -840,7 +840,7 @@ export default {
 .upload-loader {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(126, 91, 239, 0.2);
+  border: 2px solid rgba(14, 140, 130, 0.2);
   border-top-color: var(--primary-color);
   border-radius: 50%;
   animation: spin 1s linear infinite;

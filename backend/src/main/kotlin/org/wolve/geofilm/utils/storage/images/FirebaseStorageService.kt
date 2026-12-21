@@ -1,70 +1,49 @@
 package org.wolve.geofilm.utils.storage.images
 
-import com.google.auth.oauth2.GoogleCredentials
-import com.google.cloud.storage.Acl
-import com.google.cloud.storage.BlobId
-import com.google.cloud.storage.BlobInfo
-import com.google.cloud.storage.Storage
-import com.google.cloud.storage.StorageOptions
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import org.springframework.web.multipart.MultipartFile
-import java.io.FileInputStream
-import java.util.* // Importa java.util.* si usas UUID en otro lugar, aunque no en este snippet
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.Paths
+import java.nio.file.StandardCopyOption
 
+/**
+ * Almacenamiento de imágenes en disco local (sustituye a Firebase Storage).
+ * Se sirven bajo la ruta /files (ver LocalStorageConfig). Se mantiene el nombre de la clase
+ * para no tocar los servicios que la usan.
+ */
 @Service
-class FirebaseStorageService {
-
-    private val storage: Storage
-    private val bucketName = "movietrip-e3a91.firebasestorage.app"
+class FirebaseStorageService(
+    @Value("\${storage.dir:./data/uploads}") dir: String
+) {
+    private val root: Path = Paths.get(dir).toAbsolutePath().normalize()
 
     init {
-        val serviceAccountStream = this::class.java.classLoader
-            .getResourceAsStream("mi-clave-firebase.json")
-            ?: throw IllegalStateException("No se encontró el archivo 'mi-clave-firebase.json' en resources.")
-
-        val credentials = GoogleCredentials.fromStream(serviceAccountStream)
-
-        this.storage = StorageOptions.newBuilder()
-            .setCredentials(credentials)
-            .build()
-            .service
+        Files.createDirectories(root)
     }
 
-    /**
-     * Sube una imagen a Firebase Storage y devuelve la URL pública.
-     * @param file archivo recibido (MultipartFile)
-     * @param folder carpeta destino en el bucket (ej: "producciones", "usuarios")
-     * @return URL pública accesible para mostrar directamente en el frontend
-     */
+    private fun resolveSafe(relative: String): Path {
+        val p = root.resolve(relative).normalize()
+        require(p.startsWith(root)) { "Ruta no permitida" }
+        return p
+    }
+
     fun uploadImage(file: MultipartFile, folder: String, filename: String? = null): String {
-        val safeName = filename ?: file.originalFilename?.replace(" ", "_") ?: "imagen.jpg"
-        val fullPath = "$folder/$safeName"
-
-        val blobInfo = BlobInfo.newBuilder(bucketName, fullPath)
-            .setContentType(file.contentType)
-            .build()
-
-        storage.create(blobInfo, file.bytes)
-
-        storage.createAcl(blobInfo.blobId, Acl.of(Acl.User.ofAllUsers(), Acl.Role.READER))
-
-        return "https://storage-download.googleapis.com/$bucketName/$fullPath"
+        val safeName = (filename ?: file.originalFilename ?: "imagen.jpg")
+            .replace(Regex("[^A-Za-z0-9._-]"), "_")
+        val relative = "$folder/$safeName"
+        val target = resolveSafe(relative)
+        Files.createDirectories(target.parent)
+        file.inputStream.use { Files.copy(it, target, StandardCopyOption.REPLACE_EXISTING) }
+        return "/files/$relative"
     }
 
-    /**
-     * Elimina una imagen del bucket dado su path relativo.
-     * @param filePath ruta dentro del bucket (ej: "usuarios/abc.jpg")
-     * @return true si fue eliminado correctamente
-     * @throws IllegalArgumentException si no existe
-     */
     fun deleteImage(filePath: String): Boolean {
-        val blobId = BlobId.of(bucketName, filePath)
-        val deleted = storage.delete(blobId)
-
+        val deleted = Files.deleteIfExists(resolveSafe(filePath))
         if (!deleted) {
-            throw IllegalArgumentException("⚠️ La imagen '$filePath' no está alojada en este servidor.")
+            throw IllegalArgumentException("La imagen '$filePath' no está alojada en este servidor.")
         }
-
         return true
     }
 }
