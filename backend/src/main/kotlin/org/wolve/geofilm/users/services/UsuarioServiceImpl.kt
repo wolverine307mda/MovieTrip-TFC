@@ -13,6 +13,7 @@ import org.wolve.geofilm.users.models.Usuario
 import org.wolve.geofilm.users.repositories.UsuarioRepository
 import org.wolve.geofilm.utils.pagination.PaginatedResponse
 import java.time.LocalDateTime
+import java.util.concurrent.ConcurrentHashMap
 
 @Service
 @Transactional
@@ -21,6 +22,10 @@ class UsuarioServiceImpl(
     private val usuarioMapper: UsuarioMapper,
     private val passwordEncoder: PasswordEncoder
 ) : UsuarioService {
+
+    /** Fallos del PIN vigente y peticiones de PIN en las últimas 24 h, por id de usuario. */
+    private val fallosPin = ConcurrentHashMap<String, Int>()
+    private val peticionesPin = ConcurrentHashMap<String, List<LocalDateTime>>()
 
     override fun createUsuario(dto: CreateUsuarioRequest): Usuario {
         if (usuarioRepository.existsByEmail(dto.email)) {
@@ -167,6 +172,16 @@ class UsuarioServiceImpl(
         val usuario = usuarioRepository.findByEmail(email)
             .orElseThrow { RuntimeException("Usuario no encontrado con email $email") }
 
+        val hace24h = LocalDateTime.now().minusHours(24)
+        var permitido = false
+        peticionesPin.compute(usuario.id) { _, previas ->
+            val recientes = previas.orEmpty().filter { it.isAfter(hace24h) }
+            permitido = recientes.size < MAX_PETICIONES_PIN
+            if (permitido) recientes + LocalDateTime.now() else recientes
+        }
+        require(permitido) { "Has pedido demasiados PIN. Inténtalo mañana" }
+        fallosPin.remove(usuario.id)
+
         usuario.resetPin = pin
         usuario.resetPinExpiration = expirationTime
         usuarioRepository.save(usuario)
@@ -176,9 +191,13 @@ class UsuarioServiceImpl(
         val usuario = usuarioRepository.findByEmail(email)
             .orElseThrow { RuntimeException("Usuario no encontrado con email $email") }
 
-        return usuario.resetPin == pin &&
-                usuario.resetPinExpiration != null &&
-                usuario.resetPinExpiration!!.isAfter(LocalDateTime.now())
+        val vigente = usuario.resetPin != null &&
+                usuario.resetPinExpiration?.isAfter(LocalDateTime.now()) == true
+        if (!vigente || (fallosPin[usuario.id] ?: 0) >= MAX_FALLOS_PIN) return false
+        if (usuario.resetPin == pin) return true
+
+        fallosPin.merge(usuario.id, 1, Int::plus)
+        return false
     }
 
     override fun invalidatePasswordResetPin(email: String) {
@@ -209,4 +228,9 @@ class UsuarioServiceImpl(
     }
 
     override fun loadUserByUsername(username: String) = findByEmail(username)
+
+    private companion object {
+        const val MAX_FALLOS_PIN = 5
+        const val MAX_PETICIONES_PIN = 3
+    }
 }

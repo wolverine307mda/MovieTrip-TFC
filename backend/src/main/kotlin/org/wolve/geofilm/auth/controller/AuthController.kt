@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.tags.Tag
 import jakarta.servlet.http.HttpServletRequest
 import org.slf4j.LoggerFactory
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
@@ -15,6 +16,7 @@ import org.wolve.geofilm.auth.services.autentication.AuthenticationService
 import org.wolve.geofilm.producciones.produccion.service.ProduccionServiceImpl
 import org.wolve.geofilm.users.models.RolUsuario
 import org.wolve.geofilm.users.services.UsuarioService
+import java.security.SecureRandom
 import java.time.LocalDateTime
 
 @RestController
@@ -23,7 +25,8 @@ import java.time.LocalDateTime
 class AuthController(
     private val authenticationService: AuthenticationService,
     private val emailService: EmailService,
-    private val usuarioService: UsuarioService
+    private val usuarioService: UsuarioService,
+    @Value("\${spring.mail.password:}") private val claveCorreo: String
 ) {
 
     private val logger = LoggerFactory.getLogger(ProduccionServiceImpl::class.java)
@@ -130,6 +133,12 @@ class AuthController(
         description = "Envía un PIN al correo electrónico para restablecer la contraseña"
     )
     fun requestPasswordReset(@RequestBody request: PasswordResetRequest): ResponseEntity<ApiResponse> {
+        // Sin correo el PIN no llega a nadie: no se crea, porque solo serviría para adivinarlo.
+        if (claveCorreo.isBlank()) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(ApiResponse(false, "La recuperación de contraseña no está disponible ahora mismo"))
+        }
+
         if (!usuarioService.existsByEmail(request.email)) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ApiResponse(false, "No se encontró una cuenta con ese correo electrónico"))
@@ -191,7 +200,7 @@ class AuthController(
     }
 
     private fun generateRandomPin(): String {
-        return (100000..999999).random().toString()
+        return (100000 + SecureRandom().nextInt(900000)).toString()
     }
 }
 

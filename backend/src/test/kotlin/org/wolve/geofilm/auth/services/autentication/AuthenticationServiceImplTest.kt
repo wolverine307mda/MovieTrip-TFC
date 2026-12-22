@@ -204,6 +204,18 @@ class AuthenticationServiceImplTest {
  }
 
  @Test
+ fun signInConLaClavePublicadaEnLaSemillaNoEntra() {
+  // la contraseña cifrada de un usuario de ejemplo, tal como está en el repositorio
+  val semilla = javaClass.classLoader.getResource("db/migration/V2__datos.sql")!!.readText()
+  mockUsuario.password = Regex("""\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}""").find(semilla)!!.value
+  whenever(authenticationManager.authenticate(any<UsernamePasswordAuthenticationToken>())).thenReturn(mock())
+  whenever(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(mockUsuario))
+
+  assertThrows<IllegalArgumentException> { authenticationService.signin(SigninRequest(email = "test@example.com", password = "x")) }
+  verify(jwtService, never()).generateToken(any())
+ }
+
+ @Test
  fun signInConCredencialesIncorrectas() {
   // Given
   val signinRequest = SigninRequest(

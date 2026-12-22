@@ -365,12 +365,7 @@ export default {
         });
 
         const infoWindow = new google.maps.InfoWindow({
-          content: `
-            <div class="map-info-window ${this.darkMode ? 'dark' : ''}">
-              <h4>${ubicacion.nombre}</h4>
-              <p><strong>Coordenadas:</strong> ${ubicacion.latitud.toFixed(4)}, ${ubicacion.longitud.toFixed(4)}</p>
-            </div>
-          `
+          content: this.contenidoGlobo(ubicacion)
         });
 
         marker.addListener('click', () => {
@@ -385,6 +380,19 @@ export default {
       if (!this.currentZoom || !this.currentCenter) {
         this.map.fitBounds(bounds, {top: 50, right: 50, bottom: 50, left: 50});
       }
+    },
+    // Se monta con nodos y textContent: el nombre no debe interpretarse como HTML.
+    contenidoGlobo(ubicacion) {
+      const caja = document.createElement('div');
+      caja.className = `map-info-window ${this.darkMode ? 'dark' : ''}`;
+      const titulo = document.createElement('h4');
+      titulo.textContent = ubicacion.nombre;
+      const linea = document.createElement('p');
+      const etiqueta = document.createElement('strong');
+      etiqueta.textContent = 'Coordenadas:';
+      linea.append(etiqueta, ` ${ubicacion.latitud.toFixed(4)}, ${ubicacion.longitud.toFixed(4)}`);
+      caja.append(titulo, linea);
+      return caja;
     },
     centerMap(ubicacion) {
       if (!this.map) return;
@@ -435,12 +443,7 @@ export default {
         }
 
         this.infoWindow = new google.maps.InfoWindow({
-          content: `
-            <div class="map-info-window ${this.darkMode ? 'dark' : ''}">
-              <h4>${ubicacion.nombre}</h4>
-              <p><strong>Coordenadas:</strong> ${ubicacion.latitud.toFixed(4)}, ${ubicacion.longitud.toFixed(4)}</p>
-            </div>
-          `
+          content: this.contenidoGlobo(ubicacion)
         });
 
         this.hoveredMarker = marker;

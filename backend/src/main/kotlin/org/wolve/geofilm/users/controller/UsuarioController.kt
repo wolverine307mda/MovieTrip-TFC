@@ -25,7 +25,7 @@ class UsuarioController(
     private val bucketName = "movietrip-e3a91.firebasestorage.app"
 
     @PostMapping
-    //@PreAuthorize("hasAuthority('ADMINISTRADOR')")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     fun createUsuario(@RequestBody dto: CreateUsuarioRequest): ResponseEntity<UsuarioResponse> {
         val usuario = usuarioService.createUsuario(dto)
         return ResponseEntity.ok(UsuarioResponse.fromEntity(usuario))
@@ -46,6 +46,7 @@ class UsuarioController(
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     fun getById(@PathVariable id: String): ResponseEntity<UsuarioResponse> {
         val user = usuarioService.findById(id)
         return ResponseEntity.ok(UsuarioResponse.fromEntity(user))

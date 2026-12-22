@@ -89,6 +89,7 @@ class UbicacionController(
         ]
     )
     @PostMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     fun createUbicacion(@RequestBody request: UbicacionRequest): ResponseEntity<UbicacionResponse> {
         val ubicacionResponse = ubicacionService.createUbicacion(request)
         return ResponseEntity.status(HttpStatus.CREATED).body(ubicacionResponse)
@@ -105,6 +106,7 @@ class UbicacionController(
         ]
     )
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     fun updateUbicacion(
         @PathVariable id: String,
         @RequestBody request: UbicacionRequest
@@ -127,6 +129,7 @@ class UbicacionController(
         ]
     )
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     fun deleteUbicacion(@PathVariable id: String): ResponseEntity<Void> {
         ubicacionService.deleteUbicacion(id)
         return ResponseEntity.noContent().build()

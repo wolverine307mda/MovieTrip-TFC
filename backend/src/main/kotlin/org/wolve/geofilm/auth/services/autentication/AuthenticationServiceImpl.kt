@@ -1,5 +1,6 @@
 package org.wolve.geofilm.auth.services.autentication
 
+import org.springframework.core.io.ClassPathResource
 import org.springframework.security.authentication.AuthenticationManager
 import org.springframework.security.authentication.BadCredentialsException
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
@@ -25,6 +26,14 @@ class AuthenticationServiceImpl(
     private val authenticationManager: AuthenticationManager,
     private val usuarioMapper: UsuarioMapper
 ) : AuthenticationService {
+
+    // Los usuarios de ejemplo van en el repositorio con su contraseña cifrada (y la contraseña, en la documentación):
+    // quien siga con una de esas no puede entrar hasta que la cambie con el PIN del correo.
+    private val clavesPublicadas: Set<String> by lazy {
+        val semilla = ClassPathResource("db/migration/V2__datos.sql")
+        if (!semilla.exists()) emptySet()
+        else Regex("""\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}""").findAll(semilla.inputStream.bufferedReader().use { it.readText() }).map { it.value }.toSet()
+    }
 
     override fun signup(request: SignUpRequest): JwtAuthenticationResponse {
         val formatter = DateTimeFormatter.ISO_LOCAL_DATE
@@ -66,6 +75,7 @@ class AuthenticationServiceImpl(
 
         val user = userRepository.findByEmail(request.email)
             .orElseThrow { IllegalArgumentException("Usuario no encontrado") }
+        if (user.password in clavesPublicadas) throw IllegalArgumentException("Correo o contraseña incorrectos")
 
         val jwt = jwtService.generateToken(user)
         return JwtAuthenticationResponse(jwt, user.rol.name)

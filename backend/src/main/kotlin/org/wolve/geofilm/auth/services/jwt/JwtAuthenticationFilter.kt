@@ -34,8 +34,8 @@ class JwtAuthenticationFilter(
 
             if (SecurityContextHolder.getContext().authentication == null) {
                 val userDetails = userRepository.findByEmail(userEmail).orElse(null)
-                if (userDetails == null) {
-                    response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Usuario no encontrado")
+                if (userDetails == null || userDetails.isDelete) {
+                    response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token inválido o expirado")
                     return
                 }
                 if (jwtService.isTokenValid(jwt, userDetails)) {
@@ -50,8 +50,8 @@ class JwtAuthenticationFilter(
                 }
             }
         } catch (e: Exception) {
-            logger.error("Cannot set user authentication: ${e.message}")
-            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Error de autenticación: ${e.message}")
+            logger.warn("Token rechazado: ${e.message}")
+            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token inválido o expirado")
             return
         }
 

@@ -726,6 +726,28 @@ class UsuarioServiceImplTest {
    verify(usuarioRepository, never()).save(any())
   }
 
+  // Adivinar el PIN: cinco fallos lo anulan aunque el sexto intento acierte
+  @Test
+  fun pinSeAnulaTrasCincoFallos() {
+   val usuario = Usuario(id = "u9", username = "u9", email = "u9@example.com", nombre = "N", apellido = "A")
+   whenever(usuarioRepository.findByEmail("u9@example.com")).thenReturn(Optional.of(usuario))
+   whenever(usuarioRepository.save(any<Usuario>())).thenReturn(usuario)
+   service.savePasswordResetPin("u9@example.com", "123456", LocalDateTime.now().plusMinutes(15))
+   repeat(5) { assertFalse(service.validatePasswordResetPin("u9@example.com", "000000")) }
+   assertFalse(service.validatePasswordResetPin("u9@example.com", "123456"))
+  }
+
+  @Test
+  fun soloTresPinAlDia() {
+   val usuario = Usuario(id = "u9", username = "u9", email = "u9@example.com", nombre = "N", apellido = "A")
+   whenever(usuarioRepository.findByEmail("u9@example.com")).thenReturn(Optional.of(usuario))
+   whenever(usuarioRepository.save(any<Usuario>())).thenReturn(usuario)
+   repeat(3) { service.savePasswordResetPin("u9@example.com", "123456", LocalDateTime.now().plusMinutes(15)) }
+   assertThrows(IllegalArgumentException::class.java) {
+    service.savePasswordResetPin("u9@example.com", "123456", LocalDateTime.now().plusMinutes(15))
+   }
+  }
+
   // validatePasswordResetPin
   @Test
   fun validatePasswordResetPin() {

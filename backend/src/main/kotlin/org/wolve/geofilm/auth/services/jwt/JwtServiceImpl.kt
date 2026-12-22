@@ -29,7 +29,8 @@ class JwtServiceImpl(
     }
 
     private fun <T> extractClaim(token: String, claimsResolver: (DecodedJWT) -> T): T {
-        val decodedJWT = JWT.decode(token)
+        // verify() comprueba la firma y la caducidad; decode() solo lee y aceptaría un token inventado.
+        val decodedJWT = JWT.require(Algorithm.HMAC512(getSigningKey())).build().verify(token)
         return claimsResolver(decodedJWT)
     }
 
